@@ -81,7 +81,16 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
 * **W2 done**: `BKLOTGen.exists_clique_matching_family` (`CliqueMatchings.lean`): pairwise disjoint
   `W i`, `2 (t-1) (s+q) ≤ m` ⇒ `q` pairwise edge-disjoint perfect `K_t`-matchings
   (`IsCliqueMatchingFamily`).
-* Next: **W3** — state on `ℕ` (like `BKLOT.Transformer`): `H` an edge set, `φ` edge-bijective
+* **W3a done** (`TransformerKr.lean`, `KTData.transformer`): Claim 1 of Lemma 6.1 for `K_r`. For
+  data `H, X, φ, Z, S, F₁, F₂` satisfying `KTData.Valid` (freshness of `Z e`, `S x`; `F₁ x` lives on
+  `S x ∪ Z x` and covers it, `F₂ x` lives on and covers `S x`), `T = (A - H) ∪ B` equals
+  `(A' - H') ∪ B'` (`T_eq`), is edge-disjoint from `H` and `H'`, and if the two clique families
+  `fam`, `fam'` consist of `r`-sets with pairwise edge-disjoint cliques, then
+  `IsKDecomp r (T ∪ H) fam` and `IsKDecomp r (T ∪ H') fam'`.
+* Next: **W3b** — derive the hypotheses `h₁, h₂, h₁', h₂'` of `KTData.transformer` from
+  structural conditions (`#(Z e) = r - 2`, the `Z e`, `S x` pairwise disjoint and fresh, `F₁ x`,
+  `F₂ x` perfect `K_{r-1}`-matchings, edge-disjoint, `Z x` independent in `F₁ x`, `φ`
+  edge-bijective with `φ x = φ y ⇒ x y ∉ H`), then Claim 2 (embedding). Original W3 spec — state on `ℕ` (like `BKLOT.Transformer`): `H` an edge set, `φ` edge-bijective
   partition-respecting identification, fresh `Z e` (`r - 2` vertices, one per class missing from
   `e`), fresh `S x` (`(r-1) s` vertices), `F¹ x` a perfect `K_{r-1}`-matching of `S x ∪ Z x` with
   `Z x` independent, `F² x` a perfect `K_{r-1}`-matching of `S x` edge-disjoint from `F¹ x`; prove
