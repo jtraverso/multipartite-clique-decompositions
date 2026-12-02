@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Clique decompositions of multipartite graphs: extremal graphs and completion of mutually orthogonal Latin squares"
+  description: >-
+    A Lean 4 / Mathlib formalization, for every r ≥ 3, of Proposition 3.1 and Section 3.2 of
+    Barber, Kühn, Lo, Osthus and Taylor, "Clique decompositions of multipartite graphs and
+    completion of Latin squares" (J. Combin. Theory Ser. A 151 (2017), arXiv:1603.01043).
+    Proposition 3.1 (BKLOT2017General.proposition_3_1): for r ≥ 3, t ≥ 1 and n = (r − 1)(r + 1)t
+    there is a K_r-divisible r-partite graph with parts of size n, all partite degrees equal to
+    (1 − 1/(r+1))n − 1, with no K_r-decomposition and no fractional K_r-decomposition;
+    consequently the fractional decomposition threshold and the decomposition threshold of
+    Corollary 1.6 are at least 1 − 1/(r+1), and the η-approximate threshold is at least
+    1 − 1/(r+1) − η for 0 < η ≤ 1. For r = 3 this removes the extra hypothesis δ ≥ 3/4 of the
+    registered Corollary 1.6 for triangles (PALOMAR-2026-11-01-000005, required at a pinned
+    commit): BKLOT2017General.corollary_1_6_three says that fractional triangle decompositions
+    above δ give triangle decompositions above δ, for every δ. Section 3.2: if α ≥ 1,
+    (r − 1)αc + 1/α ≤ 1 and αc ≤ 1 − δ, then Corollary 1.6 for K_r with threshold δ implies that
+    for every ε > 0 and all large n every sequence of r − 2 mutually orthogonal partial Latin
+    squares of order n in which each row and column has at most (c − ε)n non-empty cells and
+    each coloured symbol is used at most (c − ε)n times extends to r − 2 mutually orthogonal
+    Latin squares (molsCompletable_of_cor16); special cases are Corollary 3.2 (c = (1 − δ)/4,
+    and c = 1 − δ when every cell is empty or full) and Theorem 1.4 with c_r = 9/(10⁷ r³) from
+    Corollary 1.6 with threshold 1 − 1/(10⁶ r³). For r ≥ 4 these Latin-square statements are
+    conditional on Corollary 1.6 for K_r (Theorem 1.1 of the article for K_r), which is not
+    formalized here. For r = 3 they are proved above the fractional threshold
+    (theorem_1_4_three) and unconditionally with usage below 0.231 + 1/20000
+    (theorem_1_4_three_ablp), through the registered entries.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05B15"]
+
+sources:
+  - title: "Clique decompositions of multipartite graphs and completion of Latin squares"
+    authors:
+      - "Ben Barber"
+      - "Daniela Kühn"
+      - "Allan Lo"
+      - "Deryk Osthus"
+      - "Amelia Taylor"
+    id: "doi:10.1016/j.jcta.2017.04.005"
+    type: "paper"
+    location: >-
+      J. Combin. Theory Ser. A 151 (2017) 146–201; arXiv:1603.01043v2. Proposition 3.1,
+      Section 3.2 (proof of Theorem 1.4, Corollary 3.2), Corollary 1.6 for r = 3.
+    relationship: "formalizes"
+    note: >-
+      Peer-reviewed article. The formalization is by a different author; the article's authors
+      were not involved. Theorem 1.1 (and hence Corollary 1.6 and Theorem 1.2) for r ≥ 4 is not
+      formalized; the Latin-square results for r ≥ 4 take Corollary 1.6 as a hypothesis.
+    license: "unknown"
+    author_endorsement: "none"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-01-000005 (jtraverso/triangle-decompositions-tripartite)"
+    relationship: "builds-on"
+    note: >-
+      Required at commit fd5c713e00cc03454878cdfc3acd8a7c9b0c19de. Its theorem
+      BKLOT.cor16_of_fracThresholdLE (Corollary 1.6 for r = 3 under δ ≥ 3/4) and BKLOT.cor16_ablp
+      are used for corollary_1_6_three, theorem_1_4_three and theorem_1_4_three_ablp; its Latin
+      square code is not used (the general-r argument covers r = 3).
+  - id: "PALOMAR-2026-10-30-000008 (jtraverso/fractional-triangle-decompositions-tripartite)"
+    relationship: "builds-on"
+    note: >-
+      Transitive dependency (fractional bound 0.769 − 1/20000 of Allsop, Bowtell, Lesgourgues and
+      Petrova) behind theorem_1_4_three_ablp.
+
+status:
+  scope: >-
+    Proposition 3.1 for every r ≥ 3 (the extremal graphs exactly as in the article, and the lower
+    bounds on the fractional, approximate and exact decomposition thresholds), Corollary 1.6 for
+    r = 3 without extra hypotheses, and the Latin-square reduction of Section 3.2 for every r ≥ 3
+    (Theorem 1.4 from Theorem 1.2 (ii), Corollary 3.2, and the full-cell variant), conditional on
+    Corollary 1.6 for K_r. Known gaps: Theorem 1.1, Corollary 1.6 and Theorem 1.2 for r ≥ 4
+    (Sections 5–11 for K_r: absorbers, vortex, cover-down, balancing graph, assembly) are not
+    formalized, so the Latin-square statements for r ≥ 4 remain conditional; Conjecture 1.3 is
+    not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Wrote the Lean development (BKLOTGen/), the Challenge/Solution pair and the packaging,
+        from the article, under the author's direction. Checked with a local build, a comparison
+        of the elaborated Challenge and Solution statements (pp.all), and #print axioms (Lean
+        v4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "less than one day"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified:
+    no sorry, axioms limited to propext, Classical.choice and Quot.sound, identical elaborated
+    statements and definitions in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    An r-partite graph is a SimpleGraph on a finite type with part : V → Fin r separating
+    adjacent vertices, with parts of size n; K_r-divisibility says every vertex has as many
+    neighbours in each of the other parts; the minimum partite degree hypothesis is stated vertex
+    by vertex. The thresholds are not defined as infima/limsups: FracThresholdLE r δ,
+    ApproxThresholdLE r η δ and Cor16 r δ say that δ is above the respective threshold in the
+    sense used by the article (for every ε > 0, large graphs with minimum partite degree
+    (δ + ε)n have the decomposition). An η-approximate decomposition leaves at most ηn² edges
+    uncovered, as in the article. Proposition 3.1's "infinitely many n" is the family
+    n = (r − 1)(r + 1)t, t ≥ 1; the approximate-threshold bound is stated for 0 < η ≤ 1 (for
+    large η it is false, since then the empty packing is η-approximate). Partial Latin squares
+    of k = r − 2 colours are maps L : Fin k → Fin n → Fin n → Option (Fin n); mutually orthogonal
+    means no symbol twice in a row or column of a colour and no two cells with the same pair of
+    symbols in two colours; usage at most b means at most b non-empty cells (non-empty in some
+    colour) per row and per column and at most b uses of each coloured symbol. Section 3.2 is
+    formalized with a general parameter α (the article uses α = 10/9 for Theorem 1.4 and α = 2 for
+    Corollary 3.2); the article's s(v, p) bookkeeping becomes the usage of a vertex among the
+    partial cliques, and the vertices are filled one coordinate at a time. In Corollary 3.2 the
+    inequality (r − 1)(1 − δ) ≤ 1 needed by the greedy step with α = 2 is derived from
+    Proposition 3.1 (Corollary 1.6 with threshold δ forces δ ≥ 1 − 1/(r+1)); the article leaves
+    this implicit.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent checked
+    all statements and definitions against the article, including the degenerate cases (k = 0,
+    n = 0, δ > 1, empty partial squares). No independent human review has been performed, and
+    the article's authors have not reviewed it.
+
+alignment:
+  namespace: "BKLOT2017General"
+  statements:
+    - source: "Proposition 3.1: K_r-divisible G with δ̂(G) = (1 − 1/(r+1))n − 1 and no K_r-decomposition"
+      lean: "BKLOT2017General.proposition_3_1"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+    - source: "Proposition 3.1: δ̂*_{K_r} ≥ 1 − 1/(r+1)"
+      lean: "BKLOT2017General.proposition_3_1_frac"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+    - source: "Proposition 3.1: δ̂^η_{K_r} ≥ 1 − 1/(r+1) − η"
+      lean: "BKLOT2017General.proposition_3_1_approx"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+    - source: "Proposition 3.1: the threshold of Corollary 1.6 is at least 1 − 1/(r+1)"
+      lean: "BKLOT2017General.proposition_3_1_cor16"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+    - source: "Corollary 1.6 (r = 3)"
+      lean: "BKLOT2017General.corollary_1_6_three"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+    - source: "Section 3.2, greedy extension (proof of Theorem 1.4), conditional on Corollary 1.6 for K_r"
+      lean: "BKLOT2017General.molsCompletable_of_cor16"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+    - source: "Corollary 3.2 (σ_r ≥ (1 − δ̂*_{K_r})/4), conditional on Corollary 1.6 for K_r"
+      lean: "BKLOT2017General.corollary_3_2"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+    - source: "Corollary 3.2, full cells (factor 4 omitted), conditional on Corollary 1.6 for K_r"
+      lean: "BKLOT2017General.corollary_3_2_full"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+    - source: "Theorem 1.4 (r ≥ 4, c_r = 9/(10⁷ r³)) from Theorem 1.2 (ii)"
+      lean: "BKLOT2017General.theorem_1_4_of_cor16"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+    - source: "Theorem 1.4 (r = 3) above the fractional threshold"
+      lean: "BKLOT2017General.theorem_1_4_three"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+    - source: "Theorem 1.4 (r = 3) with δ̂*_{K₃} ≤ 0.769 − 1/20000"
+      lean: "BKLOT2017General.theorem_1_4_three_ablp"
+      module: "BKLOTGeneralChallenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib and the Lean community.

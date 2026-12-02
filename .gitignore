@@ -1,0 +1,7 @@
+.lake/
+*.olean
+*.ilean
+.env
+.env.*
+papers/
+.tmp/

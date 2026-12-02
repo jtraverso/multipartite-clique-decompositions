@@ -1,0 +1,29 @@
+name = "bklot_general"
+version = "0.1.0"
+defaultTargets = ["BKLOTGen", "BKLOTGeneralChallenge", "BKLOTGeneralSolution"]
+requiresModuleSystem = true
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[require]]
+name = "bklot_partite"
+git = "https://github.com/jtraverso/triangle-decompositions-tripartite"
+rev = "fd5c713e00cc03454878cdfc3acd8a7c9b0c19de"
+
+[[lean_lib]]
+name = "BKLOTGen"
+globs = ["BKLOTGen.+"]
+
+[[lean_lib]]
+name = "BKLOTGeneralChallenge"
+roots = ["BKLOTGeneralChallenge"]
+
+[[lean_lib]]
+name = "BKLOTGeneralSolution"
+roots = ["BKLOTGeneralSolution"]
