@@ -116,10 +116,15 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   the decoding identification `φ₁` with `φ₁_κ`, `φ₁_u`, classes `cls0`, code injectivity.
 * **Next (W4b–W4e), following the `r = 3` files** `ExpansionImage/Div/I1/I2/M`, `Lemma64`,
   `Absorber*`, `Lemma66`, `Relabel`:
-  1. Fact 6.3: `(expE e).image (map φ₁) = insert e (kE (attS e))`, injective on `expE e` (count:
-     both sides have `C(r,2) + 1` edges), images of distinct `e` disjoint ⇒ `Gin.image φ₁ = Gatt`.
+  1. **Done** (`ExpansionKrImage.lean`, Fact 6.3): `KEInput.EValid` (`G` below `β`, `r`-partite);
+     `image_expE` (`(expE e).image (map φ₁) = insert e (kE (attS e))`), `injOn_expE` (by counting,
+     `Sym2.card_image_offDiag`), `Gin_image` (`Gin.image (map φ₁) = Gatt`), `Gin_φinj`.
   2. `Gin` is `K_r`-divisible (copies keep `d_G(x, V_j)`, each `u e j` has one neighbour in each
-     other class) ⇒ `I₁ = ⟨Gin, φ₁, cls0, bnd⟩ : KInput t` is valid.
+     other class) ⇒ `I₁ = ⟨Gin, φ₁, cls0, bnd⟩ : KInput t` is valid. Remaining fields of
+     `KInput.Valid` for `I₁`: `lt_b` (`cd_lt_bnd`), `φlt_b`, `cross`, `φc` (`cls0_κ/u/a`), `HH'`
+     (`κ_ne_a`, `u_ne_a`), `φinj` (= `Gin_φinj`), `div` (the counting just described; reusable
+     for `I₂`, which has the same `H = Gin`). Divisibility of `G` should be assumed in the same
+     form as `KInput.Valid.div`.
   3. `M_h` (hubs + expansion blocks indexed by type `{j₁, j₂}` and `k < h`), enumeration `idx`
      of the edges of each type (equal counts by divisibility), `φ₂`, `I₂ = ⟨Gin, φ₂, I₁.cls,
      I₁.top⟩` valid (chain the class functions: `I₂.c := I₁.cls`, `b₂ := I₁.top`).

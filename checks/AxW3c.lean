@@ -1,6 +1,6 @@
 import BKLOTGen.TransformerKrDegen
 import BKLOTGen.KrHost
-import BKLOTGen.ExpansionKr
+import BKLOTGen.ExpansionKrImage
 #print axioms BKLOTGen.KInput.exists_good
 #print axioms BKLOTGen.KInput.sValid
 #print axioms BKLOTGen.KInput.concrete_transformer
@@ -12,3 +12,7 @@ import BKLOTGen.ExpansionKr
 #print axioms BKLOTGen.image_subset_edgeFinset
 #print axioms BKLOTGen.HasKDecomp.image_of_injOn
 #print axioms BKLOTGen.KEInput.φ₁_u
+#print axioms BKLOTGen.KEInput.image_expE
+#print axioms BKLOTGen.KEInput.injOn_expE
+#print axioms BKLOTGen.KEInput.Gin_image
+#print axioms BKLOTGen.KEInput.Gin_φinj
