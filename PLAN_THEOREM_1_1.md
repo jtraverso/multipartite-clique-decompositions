@@ -92,25 +92,41 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   fresh, `H`/`H'` vertex-disjoint, `φ` injective on edges, `F₁ x`, `F₂ x` families of disjoint
   `(r-1)`-sets, `|C ∩ C'| ≤ 1` for `C ∈ F₁ x`, `C' ∈ F₂ x`, `Z x` independent in `F₁ x`) and
   `2 ≤ r`, `T` is an `(H, H')`-transformer with explicit `K_r`-decompositions `fam`, `fam'`.
-* **Design note for W3c (Claim 2, embedding)** — found while planning: the threshold `1 - c_r`
-  must not depend on `b` (the size of the graphs to be absorbed, a constant depending on `ε`).
-  `T₁` (the `Z e`) has degeneracy `r + 1`, so it embeds greedily at any density `> 1 - 1/(r+1)`
-  (`BKLOT.exists_labelled_embedding`). But `S x` cannot be embedded greedily as a complete
-  structure (its size grows with `d_H(x) ≤ b`). Plan: choose `S x` inside `N(x) ∩ N(φ x)` (two
-  constraints) with *every vertex missing at most a `4 c_r` fraction of `S x` in each class*
-  (deterministic: pick `2s'` per class by averaging, then discard the vertices of large
-  non-degree; or reuse the random-subset tools vendored in the `r = 3` entry, `BKLO.Bern`), note
-  that `Z x` is balanced because `H` is `K_r`-divisible (`|Z x ∩ V_j| = (r-2) d_H(x, V_{j'})`),
-  and get `F₂ x` and then `F₁ x` (in the graph without the edges inside `Z x` and without `F₂ x`)
-  from W1/W2, which only need relative density `1 - 1/(2(r-2))`. Requires `c_r ≤ 1/(100 r)`
-  or so; `|S x ∩ V_j| = s'` with `s' ≥ C r² d_H(x)`.
-* Next: **W3c** as above, then W4. Original note — derive the hypotheses `h₁, h₂, h₁', h₂'` of `KTData.transformer` from
-  structural conditions (`#(Z e) = r - 2`, the `Z e`, `S x` pairwise disjoint and fresh, `F₁ x`,
-  `F₂ x` perfect `K_{r-1}`-matchings, edge-disjoint, `Z x` independent in `F₁ x`, `φ`
-  edge-bijective with `φ x = φ y ⇒ x y ∉ H`), then Claim 2 (embedding). Original W3 spec — state on `ℕ` (like `BKLOT.Transformer`): `H` an edge set, `φ` edge-bijective
-  partition-respecting identification, fresh `Z e` (`r - 2` vertices, one per class missing from
-  `e`), fresh `S x` (`(r-1) s` vertices), `F¹ x` a perfect `K_{r-1}`-matching of `S x ∪ Z x` with
-  `Z x` independent, `F² x` a perfect `K_{r-1}`-matching of `S x` edge-disjoint from `F¹ x`; prove
-  Claim 1 (`T ∪ H` and `T ∪ φ(H)` decompose into `K_r`), then Claim 2 by `BKLOT.exists_embedding`
-  (degeneracy `r + 1` part `T₁`) and W2 inside `N(x) ∩ N(φ x)` (part `T₂`, at density
-  `1 - 1/(4(r-1))` or more).
+* **W3c done** (Claim 2, abstract form; `TransformerKrData.lean`, `TransformerKrValid.lean`,
+  `TransformerKrDegen.lean`). The design note of the previous session (choose `S x` in the host
+  by averaging) is **not needed**: as in the `r = 3` entry, the whole transformer is built
+  abstractly on `ℕ` and embedded greedily afterwards, and its back-degeneracy is `2 (r - 1)`,
+  independent of `|H|`. Concretely, `KInput t` (`r = t + 1`: `H`, `φ`, classes `c`, bound `b`)
+  with `KInput.Valid` (`2 ≤ t`, vertices of `H`, `φ(H)` below `b`, `H` `r`-partite, `φ`
+  class-preserving, `H`/`φ(H)` vertex-disjoint, `φ` edge-injective, `K_r`-divisibility in the form
+  `#{e ∋ x : j ∈ c(e)}` independent of `j ≠ c x`); fresh codes `zc e j` (`Z e`), `sc x j i`
+  (`S x`, rows `i < m = 2 t (|H|+1)`), classes `cls`; `F₂ x` = rows; `F₁ x` from W1 in the
+  auxiliary graph `Gx x` (non-adjacent iff both in `Z x` or same row): `KInput.exists_good`.
+  Results: `KInput.sValid : I.toKT.SValid (t+1)`, `KInput.concrete_transformer` (T is an
+  `(H, φ(H))`-transformer with explicit decompositions), `KInput.concrete_transformer_embeddable`
+  (every edge crosses `cls`, `Touches b`, `NatDegen (2 t)`, vertices `< top`).
+* **W4a done** (`KDecompAlg.lean`): `HasKDecomp`, `IsKDecomp.union`, `IsKDecomp.image` (maps
+  injective on the clique vertices), `IsKTransformer`, `IsKAbsorber`,
+  `IsKTransformer.compose64` (Lemma 6.4 core: `T₁ ∪ T₂ ∪ Gin ∪ Att` is an `(H, M)`-transformer),
+  `IsKTransformer.absorber65` (Lemma 6.5 core: `T' ∪ T'' ∪ M ∪ K` is an absorber for `H`).
+  `KrHost.lean`: `augR`, `card_common_augR` (room for degeneracy `d`), `image_subset_edgeFinset`,
+  `HasKDecomp.image_of_injOn`.
+* **W4b started** (`ExpansionKr.lean`): `KEInput` (slots `cd s j = β + ((t+1) s + j)`), copies `κ`,
+  expansion vertices `u e j`, attached vertices `a e j`, `expE`, `Gin`, `attS`, `Att`, `Gatt`,
+  the decoding identification `φ₁` with `φ₁_κ`, `φ₁_u`, classes `cls0`, code injectivity.
+* **Next (W4b–W4e), following the `r = 3` files** `ExpansionImage/Div/I1/I2/M`, `Lemma64`,
+  `Absorber*`, `Lemma66`, `Relabel`:
+  1. Fact 6.3: `(expE e).image (map φ₁) = insert e (kE (attS e))`, injective on `expE e` (count:
+     both sides have `C(r,2) + 1` edges), images of distinct `e` disjoint ⇒ `Gin.image φ₁ = Gatt`.
+  2. `Gin` is `K_r`-divisible (copies keep `d_G(x, V_j)`, each `u e j` has one neighbour in each
+     other class) ⇒ `I₁ = ⟨Gin, φ₁, cls0, bnd⟩ : KInput t` is valid.
+  3. `M_h` (hubs + expansion blocks indexed by type `{j₁, j₂}` and `k < h`), enumeration `idx`
+     of the edges of each type (equal counts by divisibility), `φ₂`, `I₂ = ⟨Gin, φ₂, I₁.cls,
+     I₁.top⟩` valid (chain the class functions: `I₂.c := I₁.cls`, `b₂ := I₁.top`).
+  4. Frame = `compose64` with `T₁ = I₁.toKT.T`, `T₂ = I₂.toKT.T`, `Att`; disjointness by ranges
+     (`Touches`, `T_lt_top`); back-degeneracy `max(2t, r-1)` by ownership of ranges.
+  5. Absorber = `absorber65` with the `H`-frame and the `hK_r`-frame sharing `M_h`;
+     relabel host edge sets onto `ℕ`, embed all absorbers by `BKLOT.exists_many_embeddings` in
+     `augR G part` (room from `card_common_augR` with `d = 2t`), transfer decompositions by
+     `HasKDecomp.image_of_injOn` ⇒ Lemma 6.6 for `K_r` at density `1 - c_r`, `c_r ≈ 1/(4r)`.
+  Then W5–W10 as in §2.
