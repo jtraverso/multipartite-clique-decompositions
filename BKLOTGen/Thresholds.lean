@@ -80,7 +80,7 @@ lemma xGraph_uncovered {r m q : ℕ} (hr : 3 ≤ r) (hq : q ≤ m)
     {D : Finset (Finset (XV r m))} (hDc : D ⊆ (xGraph r m q).cliqueFinset r)
     (hDp : ∀ s ∈ D, ∀ t ∈ D, s ≠ t → #(s ∩ t) ≤ 1) :
     (r : ℝ) * (r - 1) * (r - 2) * ((r - 1) * m) / 4 * (2 * m - (r + 1) * q) ≤
-      #((xGraph r m q).edgeFinset.filter fun e => ∀ t ∈ D, e ∉ edgesIn (xGraph r m q) t) := by
+      #(uncovered (xGraph r m q) D) := by
   obtain ⟨e1, e2⟩ := xGraph_counts_real hr hq
   have hG : (#(xGraph r m q).edgeFinset : ℝ) =
       r * ((r - 1) * m) * ((r - 1) * ((r - 2) * m + q)) / 2 := by linarith only [e1]

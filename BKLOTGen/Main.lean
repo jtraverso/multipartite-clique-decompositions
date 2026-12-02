@@ -180,7 +180,10 @@ theorem theorem_1_4_of_cor16' (h : Cor16 (k + 2) (1 - 1 / (10 ^ 6 * ((k : ℝ) +
     rw [e]
     have : ((k : ℝ) + 1) / (10 ^ 6 * R ^ 3) ≤ 1 / 10 := by
       rw [div_le_iff₀ (by positivity)]
-      have : R ≤ R ^ 3 := by nlinarith
+      have hR1 : (1 : ℝ) ≤ R ^ 2 := by nlinarith
+      have : R ≤ R ^ 3 := by
+        have := mul_le_mul_of_nonneg_left hR1 (by linarith : (0 : ℝ) ≤ R)
+        nlinarith
       nlinarith
     linarith
   · apply le_of_eq

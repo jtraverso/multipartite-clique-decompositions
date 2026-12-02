@@ -38,7 +38,8 @@ theorem prop31 (r t : ℕ) (hr : 3 ≤ r) (ht : 1 ≤ t) :
     obtain ⟨u, rfl⟩ : ∃ u, t = u + 1 := ⟨t - 1, by omega⟩
     rw [show 2 * (u + 1) - 1 = 2 * u + 1 by omega]
     nlinarith
-  have hD := xGraph_isDenseDivisible (r := r) (m := m) (q := q) hqm (δ := 0) (by simp)
+  have hD := xGraph_isDenseDivisible (r := r) (m := m) (q := q) hqm (δ := 0)
+    (by rw [zero_mul]; positivity)
   have hnf := xGraph_not_frac hr hlt
   refine ⟨XV r m, inferInstance, inferInstance, xGraph r m q, inferInstance, Prod.fst, hD.1,
     hD.2.1, fun i => by rw [hD.2.2.1 i, hm, mul_assoc], fun v i hi => ?_,

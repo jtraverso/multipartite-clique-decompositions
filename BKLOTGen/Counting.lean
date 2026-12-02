@@ -129,6 +129,11 @@ lemma card_edge_le_of_frac {r : ℕ} {G : SimpleGraph V} [DecidableRel G.Adj] {w
   calc (#G.edgeFinset : ℝ) ≤ r.choose 2 * S := hGle
     _ ≤ r.choose 2 * #Hs := mul_le_mul_of_nonneg_left hHge (by positivity)
 
+/-- The edges of `G` covered by no member of `D`. -/
+def uncovered (G : SimpleGraph V) [DecidableRel G.Adj] (D : Finset (Finset V)) :
+    Finset (Sym2 V) :=
+  G.edgeFinset.filter fun e => ∀ t ∈ D, e ∉ edgesIn G t
+
 /-- **Packing counting.** If every `r`-clique of `G` contains an edge of `Hs ⊆ E(G)`, every
 collection of `r`-cliques pairwise sharing at most one vertex leaves at least
 `e(G) - C(r, 2) |Hs|` edges uncovered. -/
@@ -136,8 +141,8 @@ lemma card_uncovered_ge {r : ℕ} {G : SimpleGraph V} [DecidableRel G.Adj]
     {D : Finset (Finset V)} (hDc : D ⊆ G.cliqueFinset r)
     (hDp : ∀ s ∈ D, ∀ t ∈ D, s ≠ t → #(s ∩ t) ≤ 1) {Hs : Finset (Sym2 V)}
     (hcl : ∀ t ∈ G.cliqueFinset r, ∃ e ∈ Hs, e ∈ edgesIn G t) :
-    (#G.edgeFinset : ℝ) - r.choose 2 * #Hs ≤
-      #(G.edgeFinset.filter fun e => ∀ t ∈ D, e ∉ edgesIn G t) := by
+    (#G.edgeFinset : ℝ) - r.choose 2 * #Hs ≤ #(uncovered G D) := by
+  unfold uncovered
   classical
   -- `D` injects into `Hs`
   have hDH : #D ≤ #Hs := by

@@ -81,16 +81,20 @@ theorem approxThreshold_lower {r : ℕ} (hr : 3 ≤ r) {η δ : ℝ} (hη : 0 < 
       mul_nonneg hηm hS, mul_nonneg hηm (mul_nonneg hS hS)]
   obtain ⟨D, hDc, hDp, hDu⟩ := hn₀ _ _ _ _ hn hdense
   have hunc := xGraph_uncovered (by omega) hqm hDc hDp
-  rw [e1] at hDu
-  push_cast at hunc hDu
+  have hncast : (((s + 3 - 1) * m : ℕ) : ℝ) = ((s : ℝ) + 2) * m := by
+    rw [e1]; push_cast; ring
+  have hDu' : (#(uncovered (xGraph (s + 3) m q) D) : ℝ) ≤ η * (((s : ℝ) + 2) * m) ^ 2 := by
+    rw [← hncast]; exact hDu
+  clear hDu
+  push_cast at hunc
   -- `2 m - (r + 1) q ≥ L > 4 η m / 3`
-  have hgap : 4 / 3 * η * m < 2 * m - ((s : ℝ) + 3 + 1) * q := by linarith
-  have hM : (0 : ℝ) < m := by linarith
+  have hgap : 4 / 3 * η * m < 2 * m - ((s : ℝ) + 3 + 1) * q := by linarith only [hF1, hLlo]
+  have hM : (0 : ℝ) < m := by linarith only [hM3]
   have hcoef : (0 : ℝ) < ((s : ℝ) + 3) * ((s : ℝ) + 3 - 1) * ((s : ℝ) + 3 - 2) *
       (((s : ℝ) + 3 - 1) * m) / 4 := by
-    have h1 : (0 : ℝ) < (s : ℝ) + 3 - 2 := by linarith
-    have h2 : (0 : ℝ) < (s : ℝ) + 3 - 1 := by linarith
-    have h3 : (0 : ℝ) < (s : ℝ) + 3 := by linarith
+    have h1 : (0 : ℝ) < (s : ℝ) + 3 - 2 := by linarith only [hS]
+    have h2 : (0 : ℝ) < (s : ℝ) + 3 - 1 := by linarith only [hS]
+    have h3 : (0 : ℝ) < (s : ℝ) + 3 := by linarith only [hS]
     exact div_pos (mul_pos (mul_pos (mul_pos h3 h2) h1) (mul_pos h2 hM)) (by norm_num)
   have hlow := mul_lt_mul_of_pos_left hgap hcoef
   -- `r (r-1) (r-2) (r-1) m / 4 · 4 η m / 3 ≥ η ((r - 1) m)²`
@@ -100,9 +104,13 @@ theorem approxThreshold_lower {r : ℕ} (hr : 3 ≤ r) {η δ : ℝ} (hη : 0 < 
         (4 / 3 * η * m) = ((s : ℝ) + 3) * ((s : ℝ) + 1) / 3 * (η * (((s : ℝ) + 2) * m) ^ 2) := by
       ring
     rw [this]
-    have h3 : (1 : ℝ) ≤ ((s : ℝ) + 3) * ((s : ℝ) + 1) / 3 := by nlinarith
+    have h3 : (1 : ℝ) ≤ ((s : ℝ) + 3) * ((s : ℝ) + 1) / 3 := by
+      rw [le_div_iff₀ (by norm_num)]
+      nlinarith only [mul_nonneg hS hS, hS]
     have h4 : 0 ≤ η * (((s : ℝ) + 2) * m) ^ 2 := by positivity
-    nlinarith
-  linarith
+    calc η * (((s : ℝ) + 2) * m) ^ 2 = 1 * (η * (((s : ℝ) + 2) * m) ^ 2) := by ring
+      _ ≤ ((s : ℝ) + 3) * ((s : ℝ) + 1) / 3 * (η * (((s : ℝ) + 2) * m) ^ 2) :=
+        mul_le_mul_of_nonneg_right h3 h4
+  linarith only [hDu', hunc, hlow, hfin]
 
 end BKLOTGen
