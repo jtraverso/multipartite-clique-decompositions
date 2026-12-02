@@ -87,7 +87,24 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   `(A' - H') ∪ B'` (`T_eq`), is edge-disjoint from `H` and `H'`, and if the two clique families
   `fam`, `fam'` consist of `r`-sets with pairwise edge-disjoint cliques, then
   `IsKDecomp r (T ∪ H) fam` and `IsKDecomp r (T ∪ H') fam'`.
-* Next: **W3b** — derive the hypotheses `h₁, h₂, h₁', h₂'` of `KTData.transformer` from
+* **W3b done** (`TransformerKrDisj.lean`, `KTData.transformer_of_SValid`, axioms standard):
+  under the structural conditions `KTData.SValid r` (`|Z e| = r-2`, `Z`'s and `S`'s disjoint and
+  fresh, `H`/`H'` vertex-disjoint, `φ` injective on edges, `F₁ x`, `F₂ x` families of disjoint
+  `(r-1)`-sets, `|C ∩ C'| ≤ 1` for `C ∈ F₁ x`, `C' ∈ F₂ x`, `Z x` independent in `F₁ x`) and
+  `2 ≤ r`, `T` is an `(H, H')`-transformer with explicit `K_r`-decompositions `fam`, `fam'`.
+* **Design note for W3c (Claim 2, embedding)** — found while planning: the threshold `1 - c_r`
+  must not depend on `b` (the size of the graphs to be absorbed, a constant depending on `ε`).
+  `T₁` (the `Z e`) has degeneracy `r + 1`, so it embeds greedily at any density `> 1 - 1/(r+1)`
+  (`BKLOT.exists_labelled_embedding`). But `S x` cannot be embedded greedily as a complete
+  structure (its size grows with `d_H(x) ≤ b`). Plan: choose `S x` inside `N(x) ∩ N(φ x)` (two
+  constraints) with *every vertex missing at most a `4 c_r` fraction of `S x` in each class*
+  (deterministic: pick `2s'` per class by averaging, then discard the vertices of large
+  non-degree; or reuse the random-subset tools vendored in the `r = 3` entry, `BKLO.Bern`), note
+  that `Z x` is balanced because `H` is `K_r`-divisible (`|Z x ∩ V_j| = (r-2) d_H(x, V_{j'})`),
+  and get `F₂ x` and then `F₁ x` (in the graph without the edges inside `Z x` and without `F₂ x`)
+  from W1/W2, which only need relative density `1 - 1/(2(r-2))`. Requires `c_r ≤ 1/(100 r)`
+  or so; `|S x ∩ V_j| = s'` with `s' ≥ C r² d_H(x)`.
+* Next: **W3c** as above, then W4. Original note — derive the hypotheses `h₁, h₂, h₁', h₂'` of `KTData.transformer` from
   structural conditions (`#(Z e) = r - 2`, the `Z e`, `S x` pairwise disjoint and fresh, `F₁ x`,
   `F₂ x` perfect `K_{r-1}`-matchings, edge-disjoint, `Z x` independent in `F₁ x`, `φ`
   edge-bijective with `φ x = φ y ⇒ x y ∉ H`), then Claim 2 (embedding). Original W3 spec — state on `ℕ` (like `BKLOT.Transformer`): `H` an edge set, `φ` edge-bijective
