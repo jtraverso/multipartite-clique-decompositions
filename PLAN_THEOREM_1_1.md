@@ -139,7 +139,7 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   9. `Lemma66Kr.lean`: `relabelK` (via `BKLOT.enc/dec/vset`), `relabelK_valid`,
      `embedded_absorberK`, **`exists_absorbers_Kr`** (Lemma 6.6 for `K_r`: room condition
      `2t(θ+B+mB) + 2mB²/θ + B < n - 2ts - 2t - k`, `B = absBoundK t k k² k²`).
-  Next: W5 (Prop. 7.1, Lemma 7.2, 7.4, Cor. 7.5 for `Fin r`), then W6–W10 as in §2.
+  Next (as of the second session): W5, then W6–W10 as in §2.
   W5 notes (survey 2026-12-02): `Fin 3` occurrences in the `r = 3` files — `Partition71` 5,
   `PartitionSeq` 2, `PartitionSeqDeg` 1, `PartitionSeqMain` 1, `PartSeqChild` 1, `PartSeqStruct` 0,
   `Reserve` 0 (reuse as is), `Lemma74` 6, `Cor75` 11, `Cor75Exists` 1. The degree-split
@@ -147,3 +147,50 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   `exists_kpartition`, `exists_partSeq_main`, `exists_reserve_seq`, `Cor75Hyp`/`cor75_*`,
   `exists_cor75` for `part : W → Fin r` (proofs per class, unchanged arithmetic).
   Axioms of W4: `checks/AxW4.lean` (only propext, Classical.choice, Quot.sound; commit `e69ed0c`).
+* **W5 done (2026-12-02, third session; commit `dae0ed6`)** — namespace `BKLOTGen.Vortex`,
+  `part : W → Fin nc` (the class count is `nc`, since `r` is the child index in the `r = 3`
+  proofs). Only the class-dependent declarations are restated; the class-free ones (`eqSizes`,
+  `exists_degree_split`, `child_size_bounds`, `rd`, `ratio_step`, `thetaSched*`,
+  `partSeq_levels`, `crossE`, `insideE`, `nextE`, `nbIn`, `dg`, `codeg`, `exists_reserve`, …)
+  are used as `BKLOT.<name>` from the dependency (generator `scripts/gen_vortex.py`, then manual
+  patches; do not rerun it over the patched files).
+  1. `VortexPart.lean`: `cls`, `exists_kpartition` (Prop. 7.1 one level), `card_eq_mul_cls`
+     (`#X = nc * N`), `exists_partSeq`, `partSeq_rd`.
+  2. `VortexSeq.lean`: `room_thetaSched` (now with `1 ≤ nc` and
+     `2^25 (nc k^6)/α^4 ≤ n/k^ℓ`), `exists_partSeq_main` (Lemma 7.2), `exists_partSeq_full`.
+  3. `VortexReserve.lean`: `childCells`, `nbrCells`, `LevelOK`, `exists_reserve_seq` (Lemma 7.4;
+     test-family bound `k nc + |parent| nc ≤ K |S|²`).
+  4. `VortexCor75.lean`: `Cor75Hyp` (now `hγ : 4 nc k γ ≤ α`; degree hypothesis kept as
+     `(3/4 + ε) n`, which holds under `1 - c_r ≤ δ`), `Cor75Hyp.bound`, `cor75_i`–`cor75_iv`.
+  5. `VortexCor75Exists.lean`: `exists_cor75` (`1 ≤ nc`, `γ = α/(4 nc k)`, `hbig2` with `+ 3`).
+  Axioms: `checks/AxW5.lean` (propext, Classical.choice, Quot.sound).
+* **W6 started** (commit below, axioms `checks/AxW6a.lean` standard): `DivRemovalKr.lean`, `Vortex.exists_divisible_removal` (Prop. 8.9 for `nc`
+  classes: per pair of classes the prescribed degrees `c + a_{v,j'} + p_v` have equal sums, so
+  `BKLOT.exists_degree_subgraph` applies; minima via `Finset.exists_min_image`). Remaining W6: reserve for `nc` classes (`exists_reserve81`), star cover for `K_r` (wall below), approximate packing from `ApproxThresholdLE`, assembly.
+* **W6 wall (analysis 2026-12-02).** The `r = 3` Lemma 8.1 covers the stars of the high-leftover
+  vertices `b ∈ B` by triangles `b x y` with `xy` in a *sparse random reserve* `R` (density
+  `ρ ≤ γ`, needed so that unused reserve edges keep `Δ(H) ≤ γ n`), via Hall in the bipartite
+  graph `R[P_b]` with robust edge counts (`exists_star_cover`, `hrob`). For `K_r` this needs a
+  perfect `K_{r-1}`-matching of `P_b` inside the `ρ`-dense `R`; W1/W2 do not apply (they need
+  relative density `1 - 1/(2(r-2))`), and iterated Hall needs clique-level robustness of `R`
+  ("every family of ≥ d disjoint `(s)`-cliques and every large `T` span an `R`-clique-extension"),
+  which needs exponential tails + a union bound over clique families — not available in
+  `BKLOT.Reserve` (moment bounds only). Possible routes: (a) swap the roles — take the star edges
+  `b x` in a reserve star and the clique `K_{r-1}` among `N_R(b)` in the dense part of `G` *before*
+  the approximate decomposition is applied (requires reserving, for every potential `b`, a dense
+  set; `B` is not known in advance); (b) prove the exponential reserve lemma (Chernoff +
+  union bound) and clique robustness; (c) use the `r = 3` statement shape with the reserve
+  replaced by `q` edge-disjoint W2 families inside `N_R(b)` (Cor 7.5 (iv)-type density of `G` in
+  `N_R(b)`, but then `R` must contain the edges `b x`, i.e. the stars are covered with reserve
+  stars and `K_{r-1}`-matchings of `G'`-edges, which collides with the approximate packing using
+  `G'`). Route (b) is the faithful one.
+* **W7 design (feasible with W1/W2).** Paper Lemma 9.1 asks for edge-disjoint perfect
+  `K_{r-1}`-matchings `T_i` of dense sets `W^i` (pairwise intersections `≤ 2r²γn`, each vertex in
+  `≤ 2kγn` sets). Under `1 - c_r ≤ δ`, W2 gives inside each `G[W^i]` (minus used edges) `Q`
+  edge-disjoint perfect `K_{r-1}`-matchings, so the minimum-weight one has weight `≤ total/Q`:
+  this is the spread provider. The `r = 3` potential sweep (`BKLOT.Sweep`, partner involutions)
+  must be rewritten for clique matchings: represent a matching by `cl : V → Finset V` (the clique
+  of `a`); the used count of `y` rises by `m ≤ r - 2` (partners of `y` inside `N_x`), and
+  `2^m ≤ 1 + 2^{r-2} m` replaces `2^{[f y ∈ N_x]} = 1 + [f y ∈ N_x]` in `pot_step_mem_term`, the
+  spread bound becoming `∑_y ∑_{z ∈ cl y \ {y}} w y z ≤ β ∑∑ w`. Estimated 450 lines (sweep) +
+  150 (provider from W2) + 150 (Lemma 9.1) + 300 (Cor. 9.3/9.4).
