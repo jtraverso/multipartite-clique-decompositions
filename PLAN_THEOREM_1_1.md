@@ -209,6 +209,44 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   needs `q T ≲ s₁`, i.e. `2^{r-2} T codeg / Q ≲ s₁`, so `Q` must be linear in the class size
   `m` and `codeg · T ≪ m s₁` — check against the paper's `|W^i ∩ W^j| ≤ 2r²γn`, `T ≤ 2kγn`,
   `s₁ ≈ γ^{3/2} n` before stating), and the assembly of the `K_r`'s `{x} ∪ clique`.
+* **W7b feasibility of Cor. 9.3/9.4 (fifth session, 2026-12-02): FEASIBLE.** The worry above came
+  from the text extraction of the PDF, which drops Greek letters: Lemma 9.1 (iii) reads
+  `|W^{i₁} ∩ W^{i₂}| ≤ 2 r ρ² n` and Cor. 9.3 (iii) `|N(x,W) ∩ N(x',W)| ≤ 2 ρ² |W|` — the
+  codegree is **quadratic** in `ρ` (two independent `ρ`-random neighbourhoods), not `2r²ρn`.
+  Computation, in units of the class size `m := |W₁|` of the part `W` (`≈ n/k`), `t = r - 1`:
+  - neighbourhood classes `m_x = d(x, W_j) ≥ μ ρ m` (application: `m_x ≈ ρ d_{x,U_j}` with
+    `d_{x,U_j} ≥ (1 - c_r - ε)|U_j|` by the partition sequence, so `μ = 1/2` works);
+  - non-neighbours inside the classes `s ≤ σ m_x` (needs `σ ≤ 1/(8(r-2))`, see W9 note below);
+  - `s₁ = Q = ⌊μ ρ m /(8 r)⌋`: then `2(r-2)(s + s₁ + Q) ≤ m_x/4 + m_x/2 ≤ m_x` (`hm`);
+  - codegree `c₀ ≤ 2 r ρ² m`, so `q := 2^{r-2} c₀ / Q ≤ 2^{r+3} r² ρ / μ` (`hcodeg`, factor 2
+    for the floor);
+  - `T ≤ 2 k ρ m` (Cor. 9.3 (iv)), so `q T ≤ 2^{r+4} r² k ρ² m / μ`;
+  - `pot ∅ U ≤ |U| D (1+q)^T ≤ |U| D e^{qT}` with `|U| ≤ r n`, `D ≤ r m`; `pot ∅ U < 2^{s₁+1}`
+    follows from `log₂(r² n²) ≤ s₁/2` and `1.45 q T ≤ s₁/2`, i.e.
+    **`ρ ≤ μ² / (2^{r+11} r³ k)`** and `m / log m ≥ C r/(μ ρ)`.
+  Both are compatible with the paper's hierarchy `1/m ≪ α ≪ η ≪ ρ ≪ 1/k ≪ ε ≪ 1/r` (Lemma
+  11.1/11.2; the condition on `ρ` is level-independent, the size condition holds at the last
+  level since `1/m ≪ ρ`). The paper's own `s₁ = ρ^{3/2} n` would also work
+  (`ρ^{1/2} ≪ 1/(2^r r² k)`), but `s₁ = Θ(ρm/r)` gives more room. No re-choice of `c_r` is needed
+  for Cor. 9.3/9.4 themselves; `c_r` enters only through `σ` (W9 note).
+  **W9 note (needed later):** the formalized `cor75_iv` (`VortexCor75.lean`) gives only
+  `d(y, N_R(x,T)) ≥ ρ/2 · d(x,T) + ρ/64 · |T|` (relative density `1/2`, enough for matchings,
+  `r = 3`). W2 needs relative density `1 - 1/(2(r-2))`: a `K_r` version
+  `d(y, N_R(x,T)) ≥ |N_R(x,T)| - (c' ρ + O(α))|T|` with `c' ≈ c_r + ε` (from
+  `|N_G(x,T) \ N_G(y,T)| ≤ (c_r + ε)|T|` and the reserve test sets), so `σ ≈ (c_r+ε)/(1-c_r)` and
+  **`c_r = 1/(16 r)`** suffices for `σ ≤ 1/(8(r-2))`.
+* **W7b done (fifth session)** — Cor. 9.3/9.4 for `K_r` (`r = t + 1`), axioms `checks/AxW7b.lean`:
+  1. `Cor93Kr.lean`: `HasKDecomp.biUnion`; `apexCliques x f` (= `{x} ∪ f p`), **`isKDecomp_apex`**
+     (the cliques `{x} ∪ f p` decompose `star x (⋃ Wc i) ∪ cliqueEdges f`); `nbCls H part W x i`
+     (neighbours of class `(part x).succAbove i`); **`cor93Kr`**: `Disjoint U W`, neighbours of
+     `x ∈ U` in other classes (`hpart`), balanced (`hbal`, sizes `mx x`), at most `s`
+     non-neighbours inside (`hdense`), `2(t-1)(s+s₁+Q) ≤ mx x`, codegree
+     `2^{t-1}/Q · codeg ≤ q`, `pot ∅ U < 2^{s₁+1}` ⇒ `∃ GW ⊆ H` inside `W` with
+     `HasKDecomp (t+1) (⋃_{x∈U} star x (N(x,W)) ∪ GW)` and `dg GW y T ≤ (t-1) dg H y U`;
+     `pot_lt_of_exp` (`|U| D e^{qT} < 2^{s₁+1}` suffices).
+  2. `Cor94Kr.lean`: **`cor94Kr`** (parts `P i`, `i < k`, apices `BKLOT.before P i`, edges
+     `BKLOT.toPart H P i`; uniform `s, s₁, Q, q`, sizes `mx i x`) ⇒ `M i ⊆ H` inside `P i`,
+     `HasKDecomp (t+1) (⋃_{i<k} toPart H P i ∪ M i)`, `dg (M i) y T ≤ (t-1) dg H y (before P i)`.
 * **W6 route chosen: (b)** with EGJ (`jtraverso/pseudorandom-hypergraph-matchings @ 3957f3c`,
   PALOMAR-2026-10-17-000004): `PseudorandomLib/Bernstein.lean` has `pE_upper_tail` /
   `pE_lower_tail` (Bernstein for functions of independent coordinates with bounded coordinate
@@ -226,3 +264,47 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   for sets of cliques needs the union bound over *families* of cliques; with exponential tails
   `exp(-c ρ^{r} d m)` vs. `n^{O(d)}` families this works for `d ≥ C log n / ρ^r`, and small
   families are handled by degrees. Estimated 1.5–2.5 k lines; not started.
+* **W6b (fifth session): route (b) made precise and its probabilistic core formalized.**
+  Re-reading the paper's proof of Lemma 8.1 (p. 22): the cliques covering the star of a
+  high-leftover vertex `v ∈ B` live in `H₁[N_G(v)]` (the reserve on the *whole* neighbourhood,
+  since all copies of `F` touching `B` are discarded), and only an **almost** perfect
+  `K_{r-1}`-matching is needed (`≤ γn` uncovered vertices are allowed in `Δ(H) ≤ γn`). So the
+  adversarial-set problem of the old analysis disappears, and no regularity is needed under
+  `1 - c_r ≤ δ`:
+  1. `CoinsKr.lean` (namespace `BKLOTGen.Coins`): `coin ρ` (independent `ρ`-coins, `IsPMF`),
+     `ind`, `sumInd S T` (sums of products over supports `T p`), `pE_sumInd`,
+     `coordGap_sumInd` (disjoint supports ⇒ `CoordGap` with `c i = [i ∈ ⋃ T p]`),
+     **`lower_tail_sumInd` / `upper_tail_sumInd`** (`exp(-t²/(2(|⋃ T p| + t)))`, from EGJ's
+     `pE_lower_tail` / `pE_upper_tail`), `exp_tail_mono`, `exp_tail_mono_K`. The refined variance
+     proxy `|⋃ T p|` also gives the degree tails of the reserve (`exp(-α² n/4)`).
+  2. `ReserveKr.lean` (namespace `BKLOTGen.ResKr`): `rset E ω`, `pc F A B` (pairs
+     `(C, w) ∈ A × B` with all spokes in `F`), `Test E j d A B` (disjoint `j`-sets `A`, `B`
+     disjoint from them, `|A|, |B| ≥ d`, `|A||B| ≤ 2 pc E A B`), `Robust E R ρ J d`
+     (`ρ^j pc E ≤ 2 pc R` for all tests, `1 ≤ j ≤ J`), `pProb_badTest_le`, `card_fam_le`
+     (`≤ (N+1)^{JN+1}` families), `pProb_bad_le`, **`exists_robust_reserve`**:
+     `J (N+1)^{JN+1} 2^N θ < 1` ⇒ `∃ R ⊆ E` robust, `θ = exp(-τ²/(2(|E|+τ)))`, `τ = ρ^J d²/4`.
+     With `d = γ' n`, `N = r n`, `|E| ≤ N²`: `log(1/θ) ≥ c ρ^{2J} γ'^4 n²/r²` versus
+     `log(count) = O(J r n log n)`, so the hypothesis holds for `n ≥ n₀(r, ρ, γ')` (numeric lemma
+     still to be written).
+  3. `HallDefKr.lean`: **`hall_deficiency`** (Hall with `d` dummies), `card_meet_le`,
+     **`hall_step`** (extend disjoint `j`-sets of `X` into `Y`, all but `d` matched with spokes
+     in `R \ M`, given `E`-density `j s` per vertex/clique, `4 j s ≤ m`, `Δ(M) ≤ D`,
+     `4 D ≤ ρ^J d`).
+  4. `NearCliqueKr.lean`: `upTo`, `IsPFam` (disjoint transversal cliques of `F`), `pfam_one`,
+     `pfam_step`, **`exists_near_clique_family`**: classes `W i` (`i < t`) of size `m`, `s`
+     non-neighbours, `4 (t-1) s ≤ m`, `t ≤ J + 1` ⇒ a family of `≥ m - (t-1) d` disjoint
+     transversal `t`-cliques of `R \ M`.
+  5. `ReserveDegKr.lean`: `nbF`, `pProb_deg_dev_le` (`|d_R(v,S) - ρ d_E(v,S)| ≥ t` with
+     probability `≤ 2 exp(-t²/(2(N+t)))`), **`exists_robust_reserve_deg`** (robust *and*
+     concentrated degrees for a finite family `𝒮` of test pairs `(v, S)`, under
+     `count·θ + 2|𝒮| exp(-t²/(2(N+t))) < 1`).
+  Axioms of W6b: `checks/AxW6b.lean` (propext, Classical.choice, Quot.sound).
+  Remaining W6 (assembly of Lemma 8.1 for `K_r`): (a) the numeric lemma showing `hcount` of
+  `exists_robust_reserve_deg` for `n ≥ n₀` (`t = α n`, `𝒮 = {(v, V_j)}`, `|𝒮| = r² n`); (b) `G - R`: divisibility fix by `Vortex.exists_divisible_removal` (Prop. 8.9, done),
+  then `ApproxThresholdLE` on `G - R - H₂`; (c) `B = {v : d_{G₂}(v) > η^{1/2} n}`, discard the
+  copies touching `B`; for `v ∈ B` in turn, `W i` = `N_G(v) ∩ V_{class i}` minus `B` and minus
+  vertices `w` with `vw` already used, trimmed to a common size `m_v`, `M` = edges used so far
+  (`Δ(M) ≤ (r-2)|B| ≤ 2 r η^{1/2} n`, need `8 r η^{1/2} n ≤ ρ^{r-2} γ' n`), apply
+  `exists_near_clique_family` with `t = r - 1`, `J = r - 2`, `s = c_r n + o(n)`; (d) degree
+  bookkeeping `Δ(H) ≤ γ n` as in (8.8)–(8.9). Port the `r = 3` files `Reserve81`, `Core81*`,
+  `Bridge81`, `Lemma81` for this skeleton.

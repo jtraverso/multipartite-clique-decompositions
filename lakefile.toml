@@ -16,6 +16,11 @@ name = "bklot_partite"
 git = "https://github.com/jtraverso/triangle-decompositions-tripartite"
 rev = "fd5c713e00cc03454878cdfc3acd8a7c9b0c19de"
 
+[[require]]
+name = "egj_pseudorandom"
+git = "https://github.com/jtraverso/pseudorandom-hypergraph-matchings"
+rev = "3957f3c0dbc34fd310cb5fecf7941fddc9ef6c8f"
+
 [[lean_lib]]
 name = "BKLOTGen"
 globs = ["BKLOTGen.+"]
