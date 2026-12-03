@@ -194,3 +194,35 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   `2^m ≤ 1 + 2^{r-2} m` replaces `2^{[f y ∈ N_x]} = 1 + [f y ∈ N_x]` in `pot_step_mem_term`, the
   spread bound becoming `∑_y ∑_{z ∈ cl y \ {y}} w y z ≤ β ∑∑ w`. Estimated 450 lines (sweep) +
   150 (provider from W2) + 150 (Lemma 9.1) + 300 (Cor. 9.3/9.4).
+* **W7a done (2026-12-02, fourth session)** — Lemma 9.1 for `K_r` (deterministic):
+  1. `CliqueSweep.lean` (namespace `BKLOTGen.CSweep`): generic potential sweep for matchings given
+     as edge sets `M` inside `N x` with degree `≤ L` and an abstract property `Good x M`;
+     `pot` (`2^{used} (1+q)^{cnt}`), `pot_step` (needs only the spread for the step weight `wt`
+     and `2^L β |N x₀ ∩ N x| ≤ q`; key inequality `2^m ≤ 1 + 2^L m`), `used_le_of_pot`,
+     `CProvider`, **`sweep`**.
+  2. `CliqueProvider.lean`: `cliqueEdges`, `IsPerfectCM`, `dgIn_cliqueEdges_le` (`≤ t - 1`),
+     `disjoint_cliqueEdges` (families of W2 are edge-disjoint), `minusE`,
+     **`cprovider_of_W2`** (`2 (t-1)(s + s₁ + Q) ≤ m`, `β = 1/Q`), `pot_empty_le`,
+     **`lemma91Kr`**. Axioms: `checks/AxW7.lean`.
+  Remaining W7: Cor. 9.3/9.4 (choose `q`, `s₁`, check `pot ∅ U < 2^{s₁+1}` from the parameters:
+  `|U| D (1+q)^T < 2^{s₁+1}` with `T` = max number of neighbourhoods through a vertex; note this
+  needs `q T ≲ s₁`, i.e. `2^{r-2} T codeg / Q ≲ s₁`, so `Q` must be linear in the class size
+  `m` and `codeg · T ≪ m s₁` — check against the paper's `|W^i ∩ W^j| ≤ 2r²γn`, `T ≤ 2kγn`,
+  `s₁ ≈ γ^{3/2} n` before stating), and the assembly of the `K_r`'s `{x} ∪ clique`.
+* **W6 route chosen: (b)** with EGJ (`jtraverso/pseudorandom-hypergraph-matchings @ 3957f3c`,
+  PALOMAR-2026-10-17-000004): `PseudorandomLib/Bernstein.lean` has `pE_upper_tail` /
+  `pE_lower_tail` (Bernstein for functions of independent coordinates with bounded coordinate
+  gaps `CoordGap` and rare coordinates `CoordRare`). Plan: (1) reserve `R` = independent
+  `ρ`-coins on the edges of `G` (product space `P e = Bernoulli ρ`); (2) for every vertex `y`,
+  class `j`, and set `S ⊆ V_j` of size `≥ d` from a family of polynomially many *test sets*
+  (neighbourhoods and common neighbourhoods in `G` of `≤ r - 1` vertices), `d_R(y, S) ≈ ρ |S|`
+  with failure `exp(-c ρ d)`; union bound over `n^{r}` tests; (3) a `K_{r-1}`-matching of
+  `P_b ⊆ N_G(b)` inside `R` then follows by iterated Hall *in `G`-cliques whose last edges are
+  in `R`*: extend class by class, a `G`-clique `C` (built so far) is joined to `w` if all
+  edges `wc` are in `R`; `R`-common neighbourhoods of `C` in `P_b` have size `≈ ρ^{|C|} |P_b|`
+  by (2) applied iteratively (test sets = `R`-common neighbourhoods are random, so instead test
+  the `G`-common neighbourhoods and use independence of the coins on the new edges at each
+  extension step — a martingale/exposure order, `freedman_two_sided` in EGJ). The Hall condition
+  for sets of cliques needs the union bound over *families* of cliques; with exponential tails
+  `exp(-c ρ^{r} d m)` vs. `n^{O(d)}` families this works for `d ≥ C log n / ρ^r`, and small
+  families are handled by degrees. Estimated 1.5–2.5 k lines; not started.
