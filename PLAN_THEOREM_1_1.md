@@ -308,3 +308,47 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   `exists_near_clique_family` with `t = r - 1`, `J = r - 2`, `s = c_r n + o(n)`; (d) degree
   bookkeeping `Δ(H) ≤ γ n` as in (8.8)–(8.9). Port the `r = 3` files `Reserve81`, `Core81*`,
   `Bridge81`, `Lemma81` for this skeleton.
+* **W6 done (sixth session, 2026-12-03): Lemma 8.1 for `K_r`** (axioms `checks/AxW6c.lean`:
+  propext, Classical.choice, Quot.sound). Files (namespace `BKLOTGen.ResKr`):
+  1. `StarFamKr.lean`: `exists_star_families` (process `B` one vertex at a time with
+     `exists_near_clique_family`, used edges `M` of degree `≤ (t-1)|B|`), `starFam D B F`
+     (kept cliques + `{b} ∪ C`), `starFam_props` (`IsKDecomp (t+1)` of its union, union `⊆ G`),
+     degree bookkeeping `nbr`, `edeg_le_card_nbr`, `card_nbr_eq_sum_dcl`, `nbr_nonB_subset`,
+     `card_bad_le` (`≤ |B|` discarded cliques through a vertex outside `B`), `nbr_B_subset`,
+     `card_sdiff_pfam_le`.
+  2. `Lemma81KrNum.lean`: `count_small` (the union bound `J (N+1)^{JN+1} 2^N e^{-a n²} +
+     2 K² n e^{-b n} < 1` for `N = K n`, `n ≥ n₀`), `theta_le_exp`, `card_eq_of_cl`,
+     **`exists_reserve81Kr`** (robust reserve for `J = t-1`, `d = ⌈g n⌉`, and
+     `|d_R(v,V_j) - ρ d_G(v,V_j)| < β n`).
+  3. `Lemma81KrCore.lean`: `oc p i` (the `i`-th class `≠ p`), `dclK_sdiff_add`,
+     **`exists_approx_packingKr`** (`ApproxThresholdLE (t+1) η δ` ⇒ edge-disjoint `(t+1)`-cliques
+     in `G'` leaving `≤ η n²` edges, for Finset edge sets via `BKLOT.graphOf`), **`core81Kr`**
+     (given `R`, `H₁`, `D`, `B`: `H ⊆ G` with `HasKDecomp (t+1) (G \ H)`,
+     `edeg H v ≤ (t+1)(bR+bH) + θ + (t+1)|B|` off `B`, `≤ |B| + t(|B| + A + (t-1)d)` on `B`).
+  4. `Lemma81Kr.lean`: **`lemma81Kr`**:
+     `2 ≤ t → 1 - 1/(16 (t+1)) ≤ δ → 0 < ε → 0 < γ → ∃ η > 0, ApproxThresholdLE (t+1) η δ →
+     ∃ α > 0, ∃ n₀, ∀ W part G n, n₀ ≤ n → (∀ j, #(cl part j) = n) → partite →
+     (dcl G v j ≤ dcl G v j' + α n) → ((δ+ε) n ≤ dcl G v j) →
+     ∃ H ⊆ G, HasKDecomp (t+1) (G \ H) ∧ ∀ v, edeg H v ≤ γ n`
+     (`cl`, `dcl` = `Vortex.cl`, `Vortex.dcl`). Constants: `κ = min(ε,γ,1/4)`,
+     `c₀ = κ/(16(t+1))`, `ρ = c₀`, `α = c₀/1024`, `g = c₀/(t+1)`,
+     `η = c₀^{t+1}/(64 t (t+1))`; `θ = ⌊c₀ n/8⌋`, `B = {v : θ < edeg L v}`.
+     Note: η depends on `(t, ε, γ)` only, as in the paper (`η ≪ γ, ε`).
+* **`cor75_iv` for `K_r` done** (`VortexCor75Kr.lean`, `Vortex.cor75_iv_Kr`): density-free form —
+  the non-neighbours of `y` inside `N_R(x, T)` (w.r.t. the edges left for the next level) number
+  at most `ρ (|T| - d_G(y,T)) + ρ (|T|/k + 1) + ρ² |T| + 2 α |T|`. With `|N_R(x,T)| ≥ ρ d_G(x,T) - α|T|`
+  (`cor75_i`-type lower bound, to be stated when W9 needs it) and `d_G(·,T) ≥ (1 - c + ε - α/2)|T|`,
+  the relative non-density is `≈ (c + 1/k + ρ + O(α))/(1 - c)`; `≤ 1/(8(r-2))` needs
+  `c = 1/(16 r)`, `k ≥ 64 r`, `ρ ≤ 1/(64 r)` (the paper's hierarchy has `ρ ≪ 1/k ≪ ε ≪ 1/r`).
+  Caveat for W9: `Cor75Hyp` still fixes `hk : 16 ≤ k` and the degree hypothesis `(3/4 + ε) n`;
+  the `K_r` assembly must add `1 - c_r ≤ δ` and `64 r ≤ k` itself.
+* **Packaging note (do not fix now):** the EGJ dependency (`jtraverso/pseudorandom-hypergraph-
+  matchings @ 3957f3c`) declares root modules named `Challenge` / `Solution`, which collide with
+  the roots of other dependencies that use the same plain names; before publication either pin an
+  EGJ commit with unique root names or isolate the needed `PseudorandomLib` modules (via a
+  registered thin dependency), see memory note "Unique Challenge module names".
+* **W8 survey (sixth session).** The `r = 3` balancing graph is 6 300 lines (`Balance101`,
+  `Lemma101`, `Deg*`, `Edge*`, `Theta*`, `Multigraph`, `Excess`, `Units`, `BalArith`, `Rook`,
+  `Routing*`); for `K_r` the gadgets of Prop. 10.3–10.11 must be rebuilt (edge balancing via
+  `K_r`-absorber-type gadgets moving one edge between two class pairs, degree balancing moving
+  degree between two classes at a vertex). Not started.
