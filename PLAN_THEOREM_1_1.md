@@ -418,3 +418,11 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   arithmetic is the case `s = 1` (`2 ↦ s + 1`, `4 ↦ 2 (s + 1)`, `3 ↦ s + 2`, `9 ↦ (s+2)²`); the
   non-neighbour hypothesis becomes `σ ≤ (1/(2(s+1)) - ε)(n/k + 1)` (holds in W9 since
   `c_r = 1/(16 r)`), `k ≥ 8/ε`. Then W9 as planned.
+  W8 commit: `9ffda0b`. Parameter scheme worked out for W8b (all checked on paper, `R = s+2`,
+  `T = B₁K + AbK + nOptK + BDK + ADK + k + R + 1`, `γ' = min ε γ₂`, `y = n/k`):
+  `q = ⌈2^20 T^8/γ'⌉`, `a = γ'/(2^20 T^8 q^4)` (`θ₁ = θ₂ = ⌈a n⌉`), `b = γ'/(2^10 T^3)`
+  (`θ₃ = θ₄ = ⌈b n⌉`), `d = a γ'/(2^10 T^8)` (`D = ⌊d n⌋`, `γ₁ = d`), `c = 1/(16 T q^2)`
+  (`θr = ⌈c n⌉`), `σ = ⌊(1/4 - ε)(y+1)/R⌋`, `ℓ = R² k² 3 D cm`, hypotheses `8R ≤ k ε`,
+  `R · #nonnbrs ≤ (1/4 - ε)(y + 1)`, `y ≥ 2^40 T^12 (q+1)^4/γ'`. Key estimates:
+  `2ℓK²/θ₁ ≤ 6R²k²T²(d/a)(y+1)`, `RD ≤ T²(2(y+1)/q + q + 1)`, `Δe ≤ 3T²(a n + 1 + T)`,
+  `Δ₃ ≤ b n + 1 + T + 2T·RD`, `Δd ≤ 3TΔ₃ + b n + 1 + T`, `2R n RD BD²/θ₃ ≤ 2T⁵ RD'/b`.
