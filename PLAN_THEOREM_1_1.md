@@ -347,6 +347,10 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   the roots of other dependencies that use the same plain names; before publication either pin an
   EGJ commit with unique root names or isolate the needed `PseudorandomLib` modules (via a
   registered thin dependency), see memory note "Unique Challenge module names".
+  **Resolved (packaging, 2026-12-03):** the plain `Challenge`/`Solution` roots of `egj_pseudorandom`,
+  `dross` and `erdos81_paper1` are never imported (the registered `r = 3` entry already carries
+  `dross` + `erdos81_paper1` together); a full `lake build` of `BKLOTGen`, `BKLOTGeneralChallenge`,
+  `BKLOTGeneralSolution` is the test (see README "Dependencies").
 * **W8 survey (sixth session).** The `r = 3` balancing graph is 6 300 lines (`Balance101`,
   `Lemma101`, `Deg*`, `Edge*`, `Theta*`, `Multigraph`, `Excess`, `Units`, `BalArith`, `Rook`,
   `Routing*`); for `K_r` the gadgets of Prop. 10.3–10.11 must be rebuilt (edge balancing via

@@ -34,6 +34,11 @@ Corollary 1.6 with `δ` in place of `δ̂*_{K_r}`.
   under the extra hypothesis `1 - 1/(16 r) ≤ δ`, from the approximate threshold
   (`ApproxThresholdLE r η δ`); `corollary_3_2_of_approx`, `theorem_1_4_of_approx`: the
   Latin-square corollaries with this input.
+* `approxThresholdLE_of_fracThresholdLE`: Theorem 1.5 (fractional ⇒ approximate) in threshold
+  form; `corollary_1_6`: Corollary 1.6 for every `r ≥ 3` under `1 - 1/(16 r) ≤ δ`;
+  `fracThresholdLE_montgomery`: Montgomery's fractional bound `1 - 1/(10⁶ r³)`;
+  `theorem_1_2_ii`: Theorem 1.2 (ii) (with the `+ ε` of `Cor16`); `theorem_1_4`: Theorem 1.4,
+  unconditionally, for every `r = k + 2 ≥ 3`.
 * `molsCompletable_of_cor16`, `corollary_3_2`, `corollary_3_2_full`, `theorem_1_4_of_cor16`:
   the completion of partial mutually orthogonal Latin squares (Section 3.2 of the article) from
   Corollary 1.6 for `K_{k+2}`; `theorem_1_4_three` and `theorem_1_4_three_ablp` for `k = 1`.

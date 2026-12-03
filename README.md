@@ -7,10 +7,11 @@ A Lean 4 / Mathlib formalization, for every `r ≥ 3`, of the parts of
 > [doi:10.1016/j.jcta.2017.04.005](https://doi.org/10.1016/j.jcta.2017.04.005),
 > [arXiv:1603.01043](https://arxiv.org/abs/1603.01043)
 
-that do not depend on the iterative absorption for `K_r`, `r ≥ 4`: the extremal graphs of
-Proposition 3.1, and the reduction of Section 3.2 (Theorem 1.4 and Corollary 3.2) from the
-completion of partial mutually orthogonal Latin squares to Corollary 1.6. For `r = 3` it completes
-the registered entry
+for every `r ≥ 3`: Proposition 3.1, Theorem 1.1 (under the extra hypothesis `1 - 1/(16 r) ≤ δ`),
+Theorem 1.5 (fractional ⇒ approximate decompositions, threshold form, proved without the
+regularity lemma), Corollary 1.6 (under `1 - 1/(16 r) ≤ δ`), Theorem 1.2 (ii) (with an `ε` margin,
+from Montgomery's fractional theorem), Section 3.2 / Corollary 3.2 and Theorem 1.4. For `r = 3` it
+completes the registered entry
 [`triangle-decompositions-tripartite`](https://github.com/jtraverso/triangle-decompositions-tripartite)
 (Palomar PALOMAR-2026-11-01-000005), required at a pinned commit: Corollary 1.6 for triangles holds
 without the extra hypothesis `3/4 ≤ δ` of that entry.
@@ -78,7 +79,33 @@ No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`.
 | §3.1, Proposition 3.1 | `Counting.lean`, `Extremal.lean`, `Thresholds.lean`, `ThresholdsApprox.lean`, `Prop31.lean` |
 | Corollary 1.6 for `r = 3` | `Three.lean` |
 | §3.2, Theorem 1.4 and Corollary 3.2 | `Greedy.lean`, `Complete.lean`, `MOLS.lean`, `Main.lean` |
+| perfect `K_t`-matchings (replacing Theorem 6.2) | `CliqueMatching.lean`, `CliqueMatchings.lean` |
+| §6, transformers and absorbers | `TransformerKr*.lean`, `KDecompAlg.lean`, `KrHost.lean`, `ExpansionKr*.lean`, `FrameKr.lean`, `AbsorberKr*.lean`, `Lemma66Kr.lean`, `AbsorbersKrRho.lean` |
+| §7, vortex | `VortexPart.lean`, `VortexSeq.lean`, `VortexReserve.lean`, `VortexCor75*.lean` |
+| §8, Lemma 8.1 | `DivRemovalKr.lean`, `CoinsKr.lean`, `ReserveKr.lean`, `ReserveDegKr.lean`, `HallDefKr.lean`, `NearCliqueKr.lean`, `StarFamKr.lean`, `Lemma81Kr*.lean` |
+| §9, cover-down | `CliqueSweep.lean`, `CliqueProvider.lean`, `Cor93Kr.lean`, `Cor94Kr.lean` |
+| §10, balancing graph | `MultigraphKr.lean`, `ThetaKr*.lean`, `EdgeBalKr.lean`, `EdgeExistsKr.lean`, `UnitsKr.lean`, `Deg*Kr.lean`, `Lemma101Kr.lean`, `Balance101Kr.lean`, `BalanceKrArith.lean` |
+| §11, Theorem 1.1, Corollary 1.6 | `Lemma111Kr*.lean`, `Lemma112Kr*.lean`, `FinalAbsKr.lean`, `Thm11Kr.lean`, `MainKr.lean` |
 | Theorem 1.5 (fractional ⇒ approximate), Theorems 1.2 (ii), 1.4 | `FATSample.lean`, `FATDev.lean`, `FATLocal.lean`, `FATGlobal.lean`, `FATMain.lean`, `MainFrac.lean` |
+
+## Dependencies
+
+All required packages are registered Palomar entries, required at their registered commits
+(no `subDir`):
+
+| Package | Repository @ commit | Palomar |
+|---|---|---|
+| `bklot_partite` | `jtraverso/triangle-decompositions-tripartite` @ `fd5c713` | PALOMAR-2026-11-01-000005 (v3) |
+| `egj_pseudorandom` | `jtraverso/pseudorandom-hypergraph-matchings` @ `3957f3c` | PALOMAR-2026-10-17-000004 |
+| `montgomery_partite` | `jtraverso/montgomery-fractional-clique-decompositions` @ `c638d93` | PALOMAR-2026-11-03-000019 |
+| `partite_fractional` (transitive) | `jtraverso/fractional-triangle-decompositions-tripartite` @ `d233113` | PALOMAR-2026-10-30-000008 |
+| `dross` (transitive) | `jtraverso/dross-fractional-triangle-decomposition` @ `7720b7b` | PALOMAR-2026-10-15-000008 |
+| `erdos81_paper1` (transitive) | `jtraverso/erdos81-fractional-split-profiles` @ `f8690bc` | PALOMAR-2026-10-28-000028 (v2) |
+
+`egj_pseudorandom`, `dross` and `erdos81_paper1` each declare libraries with root modules named
+`Challenge` and `Solution`. None of these root modules is imported by this package or by any of
+its dependencies, and the package's own Challenge/Solution modules have unique names
+(`BKLOTGeneralChallenge`, `BKLOTGeneralSolution`), so `lake build` of this package is not affected.
 
 ## Building
 
