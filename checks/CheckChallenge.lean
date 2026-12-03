@@ -24,6 +24,11 @@ set_option pp.all true
 #check @BKLOT2017General.corollary_1_6_of_approx
 #check @BKLOT2017General.corollary_3_2_of_approx
 #check @BKLOT2017General.theorem_1_4_of_approx
+#check @BKLOT2017General.approxThresholdLE_of_fracThresholdLE
+#check @BKLOT2017General.corollary_1_6
+#check @BKLOT2017General.fracThresholdLE_montgomery
+#check @BKLOT2017General.theorem_1_2_ii
+#check @BKLOT2017General.theorem_1_4
 #print BKLOT2017General.edgesIn
 #print BKLOT2017General.IsFracCliqueDecomp
 #print BKLOT2017General.IsCliqueDecomp

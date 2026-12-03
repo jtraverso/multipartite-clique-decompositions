@@ -10,6 +10,7 @@ public import BKLOTGen.Main
 public import BKLOTGen.Prop31
 public import BKLOTGen.ThresholdsApprox
 public import BKLOTGen.MainKr
+public import BKLOTGen.MainFrac
 
 /-!
 # Proofs of the statements in `BKLOTGeneralChallenge.lean`
@@ -257,5 +258,38 @@ theorem theorem_1_4_of_approx {k : ℕ} (hk : 1 ≤ k)
     (h : ∀ η : ℝ, 0 < η → ApproxThresholdLE (k + 2) η (1 - 1 / (10 ^ 6 * ((k : ℝ) + 2) ^ 3))) :
     MOLSCompletable k (9 / (10 ^ 7 * ((k : ℝ) + 2) ^ 3)) :=
   BKLOTGen.theorem_1_4_of_approx' hk h
+
+/-! ### Fractional ⇒ approximate, and the unconditional results -/
+
+/-- **Theorem 1.5 (fractional ⇒ approximate) in threshold form**: for `r ≥ 3`, if
+`δ̂*_{K_r} ≤ δ` then `δ̂^η_{K_r} ≤ δ` for every `η > 0`. -/
+theorem approxThresholdLE_of_fracThresholdLE {r : ℕ} (hr : 3 ≤ r) {δ : ℝ}
+    (h : FracThresholdLE r δ) {η : ℝ} (hη : 0 < η) : ApproxThresholdLE r η δ :=
+  BKLOTGen.approxThresholdLE_of_frac' hr h hη
+
+/-- **Corollary 1.6** for `K_r`, `r ≥ 3`, under `1 - 1/(16 r) ≤ δ`: fractional
+`K_r`-decompositions above the threshold `δ` give `K_r`-decompositions above `δ`. -/
+theorem corollary_1_6 {r : ℕ} (hr : 3 ≤ r) {δ : ℝ} (hδ : 1 - 1 / (16 * (r : ℝ)) ≤ δ)
+    (h : FracThresholdLE r δ) : Cor16 r δ :=
+  BKLOTGen.corollary_1_6' hr hδ h
+
+/-- **Montgomery's theorem** (the fractional input of Theorem 1.2 (ii)):
+`δ̂*_{K_r} ≤ 1 - 1/(10⁶ r³)` for `r ≥ 3`. -/
+theorem fracThresholdLE_montgomery {r : ℕ} (hr : 3 ≤ r) :
+    FracThresholdLE r (1 - 1 / (10 ^ 6 * (r : ℝ) ^ 3)) :=
+  BKLOTGen.fracThresholdLE_montgomery hr
+
+/-- **Theorem 1.2 (ii)** (Barber–Kühn–Lo–Osthus–Taylor, with the `+ ε` of `Cor16`): for
+`r ≥ 3` and every `ε > 0`, every large `K_r`-divisible `r`-partite graph with parts of size `n` and
+minimum partite degree at least `(1 - 1/(10⁶ r³) + ε) n` has a `K_r`-decomposition. -/
+theorem theorem_1_2_ii {r : ℕ} (hr : 3 ≤ r) : Cor16 r (1 - 1 / (10 ^ 6 * (r : ℝ) ^ 3)) :=
+  BKLOTGen.theorem_1_2_ii' hr
+
+/-- **Theorem 1.4** (Barber–Kühn–Lo–Osthus–Taylor) for `r = k + 2 ≥ 3`: `r - 2` mutually
+orthogonal partial Latin squares of order `n` with usage at most `(9/(10⁷ r³) - ε) n` can be
+completed for all large `n`. -/
+theorem theorem_1_4 {k : ℕ} (hk : 1 ≤ k) :
+    MOLSCompletable k (9 / (10 ^ 7 * ((k : ℝ) + 2) ^ 3)) :=
+  BKLOTGen.theorem_1_4' hk
 
 end BKLOT2017General

@@ -51,10 +51,22 @@ fractional, an `η`-approximate, respectively an exact `K_r`-decomposition.
   `corollary_3_2_of_approx`, `theorem_1_4_of_approx` (the threshold `1 - 1/(10⁶ r³)` of
   Theorem 1.2 (ii) satisfies `1 - 1/(16 r) ≤ δ`).
 
-The extra hypothesis replaces the multipartite Hajnal–Szemerédi theorem (Theorem 6.2) by iterated
-Hall arguments. Theorem 1.2 (ii) and the unconditional Theorem 1.4 for `r ≥ 4` still need the
-`K_r` version of Haxell–Rödl (fractional ⇒ approximate decompositions), which is **not**
-formalized here (see `PLAN_THEOREM_1_1.md`).
+* `approxThresholdLE_of_fracThresholdLE` (Theorem 1.5, fractional ⇒ approximate, threshold
+  form, `r ≥ 3`): `FracThresholdLE r δ → 0 < η → ApproxThresholdLE r η δ`;
+  `corollary_1_6` (`1 - 1/(16 r) ≤ δ → FracThresholdLE r δ → Cor16 r δ`);
+  `fracThresholdLE_montgomery` (`FracThresholdLE r (1 - 1/(10⁶ r³))`, from the registered
+  Montgomery entry); `theorem_1_2_ii` (`Cor16 r (1 - 1/(10⁶ r³))`, i.e. Theorem 1.2 (ii) with the
+  `+ ε` margin of `Cor16`); `theorem_1_4` (unconditional Theorem 1.4: `r - 2` MOLS with usage
+  below `9/(10⁷ r³)` can be completed, `r = k + 2 ≥ 3`).
+
+The extra hypothesis `1 - 1/(16 r) ≤ δ` replaces the multipartite Hajnal–Szemerédi theorem
+(Theorem 6.2) by iterated Hall arguments. The fractional ⇒ approximate transfer is proved without
+regularity: fractional decompositions of the graphs induced on balanced samples of a fixed size
+`m` (from `FracThresholdLE`, after a divisibility correction) are averaged over all samples, which
+gives a fractional `K_r`-packing with weighted codegrees `≤ m/n`; the weighted nibble of the
+`r = 3` dependency (`Nibble.fracNibble_leUniform`) rounds it (`BKLOTGen/FAT*.lean`,
+`MainFrac.lean`). Not covered: Theorem 1.1 at the optimal density `1 - 1/(r+1)` for `r ≥ 4`, and
+Theorem 1.2 (ii) exactly at `1 - 1/(10⁶ r³)` (without the `+ ε`).
 
 No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -66,6 +78,7 @@ No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`.
 | §3.1, Proposition 3.1 | `Counting.lean`, `Extremal.lean`, `Thresholds.lean`, `ThresholdsApprox.lean`, `Prop31.lean` |
 | Corollary 1.6 for `r = 3` | `Three.lean` |
 | §3.2, Theorem 1.4 and Corollary 3.2 | `Greedy.lean`, `Complete.lean`, `MOLS.lean`, `Main.lean` |
+| Theorem 1.5 (fractional ⇒ approximate), Theorems 1.2 (ii), 1.4 | `FATSample.lean`, `FATDev.lean`, `FATLocal.lean`, `FATGlobal.lean`, `FATMain.lean`, `MainFrac.lean` |
 
 ## Building
 

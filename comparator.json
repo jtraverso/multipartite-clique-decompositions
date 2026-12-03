@@ -16,7 +16,12 @@
     "BKLOT2017General.theorem_1_1",
     "BKLOT2017General.corollary_1_6_of_approx",
     "BKLOT2017General.corollary_3_2_of_approx",
-    "BKLOT2017General.theorem_1_4_of_approx"
+    "BKLOT2017General.theorem_1_4_of_approx",
+    "BKLOT2017General.approxThresholdLE_of_fracThresholdLE",
+    "BKLOT2017General.corollary_1_6",
+    "BKLOT2017General.fracThresholdLE_montgomery",
+    "BKLOT2017General.theorem_1_2_ii",
+    "BKLOT2017General.theorem_1_4"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -502,3 +502,15 @@ random `m`-subsets), `Vortex.exists_divisible_removal` (W6a), Montgomery
    `0 < η` ⇒ `ApproxThresholdLE r η δ`), `corollary_1_6` (`1 - 1/(16r) ≤ δ`), Montgomery ⇒
    `FracThresholdLE r (1 - 1/(10⁶ r³))`, `theorem_1_2_ii` (`Cor16 r (1 - 1/(10⁶ r³))`, i.e. with
    the `+ ε` of `Cor16`), `theorem_1_4` (`MOLSCompletable k (9/(10⁷ (k+2)³))`, `k ≥ 1`).
+
+* **W10 done (ninth session, 2026-12-03)** — route as above, axioms `checks/AxW10.lean`
+  (propext, Classical.choice, Quot.sound). Files: `FATSample` (`smp`, `cnt`, `cnt_insert_le`,
+  `cnt_pair`, `card_dev_le`), `FATDev` (`tail_le`, `Good`, `card_bad_le`, `good_bounds`,
+  `exists_m_tail`), `FATLocal` (`local_frac`), `FATGlobal` (`card_edgesIn_clique`,
+  `global_packing`), `FATMain` (**`FA.approxThresholdLE_of_frac`**: `3 ≤ r → FracThresholdLE r δ →
+  0 < η → ApproxThresholdLE r η δ`; parameters `x = min(ε/64, η/(96 r²), 1/600)`,
+  `β = min(η/(4r²(1+r²)), 1/2)`, `θ = η/(4r²)`, `D = ⌈(δ+ε-x)m⌉`, `a = ⌊2xm⌋`, `c = 4a+4`),
+  `MainFrac` (`corollary_1_6'`, `fracThresholdLE_montgomery`, `theorem_1_2_ii'`, `theorem_1_4'`).
+  Challenge: new `approxThresholdLE_of_fracThresholdLE`, `corollary_1_6`,
+  `fracThresholdLE_montgomery`, `theorem_1_2_ii`, `theorem_1_4` (old statements unchanged, pp.all
+  check OK, 860 lines). Note: `theorem_1_2_ii` is `Cor16 r (1 - 1/(10⁶ r³))`, i.e. with `+ ε`.
