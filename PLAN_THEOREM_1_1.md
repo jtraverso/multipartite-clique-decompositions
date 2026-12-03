@@ -140,3 +140,10 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
      `embedded_absorberK`, **`exists_absorbers_Kr`** (Lemma 6.6 for `K_r`: room condition
      `2t(θ+B+mB) + 2mB²/θ + B < n - 2ts - 2t - k`, `B = absBoundK t k k² k²`).
   Next: W5 (Prop. 7.1, Lemma 7.2, 7.4, Cor. 7.5 for `Fin r`), then W6–W10 as in §2.
+  W5 notes (survey 2026-12-02): `Fin 3` occurrences in the `r = 3` files — `Partition71` 5,
+  `PartitionSeq` 2, `PartitionSeqDeg` 1, `PartitionSeqMain` 1, `PartSeqChild` 1, `PartSeqStruct` 0,
+  `Reserve` 0 (reuse as is), `Lemma74` 6, `Cor75` 11, `Cor75Exists` 1. The degree-split
+  (`exists_degree_split`, `eqSizes*`) is generic and can be imported; restate
+  `exists_kpartition`, `exists_partSeq_main`, `exists_reserve_seq`, `Cor75Hyp`/`cor75_*`,
+  `exists_cor75` for `part : W → Fin r` (proofs per class, unchanged arithmetic).
+  Axioms of W4: `checks/AxW4.lean` (only propext, Classical.choice, Quot.sound; commit `e69ed0c`).
