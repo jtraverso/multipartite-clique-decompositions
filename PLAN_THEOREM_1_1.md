@@ -426,3 +426,15 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   `R · #nonnbrs ≤ (1/4 - ε)(y + 1)`, `y ≥ 2^40 T^12 (q+1)^4/γ'`. Key estimates:
   `2ℓK²/θ₁ ≤ 6R²k²T²(d/a)(y+1)`, `RD ≤ T²(2(y+1)/q + q + 1)`, `Δe ≤ 3T²(a n + 1 + T)`,
   `Δ₃ ≤ b n + 1 + T + 2T·RD`, `Δd ≤ 3TΔ₃ + b n + 1 + T`, `2R n RD BD²/θ₃ ≤ 2T⁵ RD'/b`.
+* **W8b (seventh session): Lemma 10.1 for `K_r` with explicit asymptotics**
+  (`Balance101Kr.lean`, `BalanceKrArith.lean`, axioms `checks/AxW8c.lean`):
+  **`exists_balancingK_asymp`**: `1 ≤ s`, `1 ≤ k`, `0 < ε ≤ 1/4`, `8 r ≤ k ε`, `0 < γ₂` ⇒
+  `∃ γ₁ > 0, ∃ n₀, ∀ W G part P n, n₀ ≤ n →` (r-partite, parts of size `n`, `P` a `k`-partition
+  with cells of size `⌊n/k⌋` or `⌊n/k⌋+1`, `r · #(non-neighbours of x in a cell) ≤
+  (1/4 - ε)(n/k + 1)`) `→ ∃ B ⊆ G` with a `K_r`-decomposition, `Δ(B) ≤ γ₂ n`, locally balanced,
+  balancing every `K_r`-divisible `H` edge-disjoint from `B` whose cell degrees differ by at most
+  `γ₁ n` (`γ₁ = d` of the parameter scheme above). The real inequalities are all closed by
+  `linarith` from explicit monomial bounds (`BalK` structure).
+  **Next: W9** (Lemma 11.1 for `K_r`: `lemma81Kr` + `exists_balancingK_asymp` + `cor94Kr`,
+  port `BKLOT.Lemma111` / `Lemma111Set` / `Lemma111Aux`; the non-neighbour hypothesis of the
+  balancing lemma holds with `c_r = 1/(16 r)` since `r (1/(16 r) + ε') ≤ 1/4 - ε`).
