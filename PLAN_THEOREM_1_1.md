@@ -466,3 +466,39 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   `corollary_3_2_of_approx`, `theorem_1_4_of_approx` (old statements unchanged, pp.all diff OK).
   **Remaining:** W10 (Haxell–Rödl for `K_r`: fractional ⇒ approximate) to make Theorem 1.2 (ii) /
   Theorem 1.4 unconditional with Montgomery (`FracThresholdLE r (1 - 1/(10⁶ r³))`).
+
+## W10: fractional ⇒ approximate for `K_r` (ninth session, 2026-12-03)
+
+**Registry scan.** The `r = 3` entry obtained `ApproxThresholdLE 3` from the triangle case of
+Haxell–Rödl (`asymptotic-triangle-packing` v2, vendored in `BKLOT/Vendor/ATPLib`): regularity +
+a cluster LP rounded by triangle designs — triangle-specific, not reusable for `K_r`. Reusable:
+the **weighted nibble** of the same library, `Nibble.fracNibble_leUniform` (any edge size `k`):
+loads `≤ 1` and weighted codegrees `≤ γ(k, β)` give a matching of size
+`≥ (1-β) ∑ w - β |X| - C(k, β)`. No degree regularity and no per-vertex lower bound are needed.
+Also reused: `BKLO.card_deviant_le_pow` (vendored `Sampling.lean`, factorial-moment tail for
+random `m`-subsets), `Vortex.exists_divisible_removal` (W6a), Montgomery
+(`MontgomerySolution`, `Montgomery2016.theorem_1_1`, required at `c638d93`). Pippenger–Spencer,
+`turan-stability` and `graph-removal-lemma` are not needed: the route is **regularity-free**.
+
+**Route (random sub-samples, deterministic averaging).** Fix a large constant `m`. A sample is
+`σ : Fin r → Finset W` with `σ i` an `m`-subset of class `i` (`smp`, all `C(n,m)^r` of them).
+1. *Counting* (`FATSample`): `cnt X = #{σ : X ⊆ σ}` is a product over classes;
+   `n · cnt (insert w X) ≤ m · cnt X`; `cnt {u,v} = N := C(n-1,m-1)² C(n,m)^{r-2}` for `u, v` in
+   different classes; `#smp · m² = N n²`.
+2. *Good samples* (`FATDev`): `σ` is good if every sampled `v` has, in every other class `j`,
+   `|#(σ j ∩ N(v)) - m d(v)/n| ≤ ε₁ m` (`d(v)` = common class degree, divisibility). Both tails
+   from `card_deviant_le_pow` with `ρ = 1/(1 + ε₁/4)`, `k ≤ ε₁ m / 4`: `#bad ≤ 2 r² m ρ^k #smp`.
+3. *Local decomposition* (`FATLocal`): on a good sample, `G[σ]` has minimum class degree
+   `≥ (δ + ε - ε₁) m` and imbalance `≤ 2 ε₁ m + 1`; `exists_divisible_removal` deletes `H`
+   with `dcl H ≤ 6a + 5` making it divisible; `FracThresholdLE r δ` (at `ε/2`, `δ ≥ 3/4` from
+   `fracThreshold_lower`) gives weights `w_σ` on `r`-cliques of `G` inside `σ`, each edge of
+   `G` with load `≤ [e ⊆ σ]`, total load `≥ e(G[σ]) - r² m (6a+5)`.
+4. *Averaging + nibble* (`FATGlobal`): `w = (1/N) ∑_{σ good} w_σ` on the hypergraph
+   `{edgesIn G K : K ∈ cliqueFinset r}` with vertex type `Sym2 W`: loads `≤ 1`, weighted
+   codegree of two distinct edges `≤ cnt(e ∪ f)/N ≤ m/n`, total weight
+   `≥ (e(G) - (2 r⁴ m ρ^k + ξ) n²)/C(r,2)`. `fracNibble_leUniform` with `k = C(r,2)` gives
+   edge-disjoint cliques leaving `≤ η n²` edges.
+5. *Statements* (`MainFrac`): `approxThresholdLE_of_frac` (`3 ≤ r`, `FracThresholdLE r δ`,
+   `0 < η` ⇒ `ApproxThresholdLE r η δ`), `corollary_1_6` (`1 - 1/(16r) ≤ δ`), Montgomery ⇒
+   `FracThresholdLE r (1 - 1/(10⁶ r³))`, `theorem_1_2_ii` (`Cor16 r (1 - 1/(10⁶ r³))`, i.e. with
+   the `+ ε` of `Cor16`), `theorem_1_4` (`MOLSCompletable k (9/(10⁷ (k+2)³))`, `k ≥ 1`).

@@ -21,6 +21,11 @@ name = "egj_pseudorandom"
 git = "https://github.com/jtraverso/pseudorandom-hypergraph-matchings"
 rev = "3957f3c0dbc34fd310cb5fecf7941fddc9ef6c8f"
 
+[[require]]
+name = "montgomery_partite"
+git = "https://github.com/jtraverso/montgomery-fractional-clique-decompositions"
+rev = "c638d93a5dd3fc3758c1c09c44672e2c3d6e3ba9"
+
 [[lean_lib]]
 name = "BKLOTGen"
 globs = ["BKLOTGen.+"]

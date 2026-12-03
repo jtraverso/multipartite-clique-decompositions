@@ -27,6 +27,18 @@
    "configFile": "lakefile.toml"
   },
   {
+   "url": "https://github.com/jtraverso/montgomery-fractional-clique-decompositions",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "c638d93a5dd3fc3758c1c09c44672e2c3d6e3ba9",
+   "name": "montgomery_partite",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "c638d93a5dd3fc3758c1c09c44672e2c3d6e3ba9",
+   "inherited": false,
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/jtraverso/fractional-triangle-decompositions-tripartite",
    "type": "git",
    "subDir": null,
