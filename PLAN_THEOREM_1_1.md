@@ -352,3 +352,32 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   `Routing*`); for `K_r` the gadgets of Prop. 10.3–10.11 must be rebuilt (edge balancing via
   `K_r`-absorber-type gadgets moving one edge between two class pairs, degree balancing moving
   degree between two classes at a vertex). Not started.
+* **W8a done (sixth session): Propositions 10.2 and 10.3 for `K_r`** (`MultigraphKr.lean`,
+  namespace `BKLOTGen.Bal`, `r = s + 2`, axioms `checks/AxW8a.lean` standard): `KV k s`,
+  `MGK k s` (multigraphs on `K_r(k)`), `MGK.Divisible`, `MGK.Irreducible`, `MGK.exists_bound`
+  (Dickson), `MGK.exists_decomp`, `MGK.length_le_total`; `cellK`, `pminK`, `excessK`,
+  `excessK_divisible`, `excessK_le` (`≤ 3 D c`, needs `1 ≤ s`), **`excessK_decomp`** (at most
+  `r² k² · 3 D c` irreducible pieces). Generic counting (`BKLOT.eAB*`) used from the dependency.
+* **W8 remaining design (for the next session).**
+  1. *Gadget `θ_r(e)` on `ℕ`* (Prop. 10.4): for `e = w^{i₁}_{j₁} w^{i₂}_{j₂}` and copy `c`, private
+     vertices `base e c + u`, `u < 2r` (copies of `W^{i₁} ∪ W^{i₂}`; only `r` used when `i₁ = i₂`);
+     edges: `K[W^{i₁}, W^{i₂}] - e` on the copies (`K_r` if `i₁ = i₂`, `K_{r,r}` minus the
+     perfect matching `w_j w'_j` otherwise), plus `w^{i₁}_{j₁}–copy(w^{i₂}_{j₂})` and
+     `w^{i₂}_{j₂}–copy(w^{i₁}_{j₁})`. The `r = 3` file `ThetaTmpl` proves the template facts by
+     `decide` on `Fin 8`; for `K_r` they must be proved by hand (template as a predicate on
+     `Fin 2 × Fin r` copies, classes `tcl`). Back-degeneracy `r - 1` ((10.3)); label/edge count
+     identity (10.4) per block: `e(θ(w w'))(U^{i₁}_{j₁}, U^{i₂}_{j₂})` is `2` if `{i,i'} = {i₁,i₂}`
+     and the classes differ from `(j₁, j₂)`, `1` if equal, `0` otherwise (careful: for `i₁ = i₂`
+     the `K_r` minus an edge gives 1 per other pair).
+  2. *Edge balancing* (Props. 10.5–10.7): `Ths` of the irreducible pieces, absorbing set from
+     `exists_absorbers_Kr` (W4, Lemma 6.6 for `K_r`) for the `K_r`-divisible gadgets `θ(I)`,
+     embedding with `BKLOT` `EmbeddingMany` (degeneracy `r - 1`).
+  3. *Degree balancing* (Props. 10.8–10.11): gadget `D₀ = K_r(3)` copies moving one unit of degree
+     at a vertex between two classes; `r = 3` files `Deg*` (≈ 1 900 lines, all `Fin 3`-indexed).
+  4. *Lemma 10.1* = union, as `Balance101`/`Lemma101`.
+  Estimate: 3–4 k lines. `Rook`, `Routing*`, `LinkMatch`, `StarMatching` (`Fin 3`-free) are
+  reusable as is for W9 (Lemma 11.2's deterministic routing).
+* **Status after the sixth session.** Done: W1–W7, Lemma 8.1 (W6), `cor75_iv_Kr`, W8a.
+  Remaining for Theorem 1.1 under `1 - 1/(16 r) ≤ δ`: W8 (items 1–4 above), W9 (Lemmas 11.1,
+  11.2, Thm 1.1 / Cor 1.6; uses `lemma81Kr`, `exists_cor75` + `cor75_iv_Kr`, `cor94Kr`,
+  `exists_absorbers_Kr`, Lemma 10.1), then W10 (Haxell–Rödl for `K_r`).
