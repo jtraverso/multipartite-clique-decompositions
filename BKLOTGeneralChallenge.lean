@@ -30,6 +30,10 @@ Corollary 1.6 with `δ` in place of `δ̂*_{K_r}`.
   lower bounds `proposition_3_1_frac` (`δ̂*_{K_r} ≥ 1 - 1/(r+1)`), `proposition_3_1_approx`
   (`δ̂^η_{K_r} ≥ 1 - 1/(r+1) - η`) and `proposition_3_1_cor16`.
 * `corollary_1_6_three`: Corollary 1.6 for `r = 3` with no extra hypothesis on `δ`.
+* `theorem_1_1`, `corollary_1_6_of_approx`: Theorem 1.1 and Corollary 1.6 for every `r ≥ 3`
+  under the extra hypothesis `1 - 1/(16 r) ≤ δ`, from the approximate threshold
+  (`ApproxThresholdLE r η δ`); `corollary_3_2_of_approx`, `theorem_1_4_of_approx`: the
+  Latin-square corollaries with this input.
 * `molsCompletable_of_cor16`, `corollary_3_2`, `corollary_3_2_full`, `theorem_1_4_of_cor16`:
   the completion of partial mutually orthogonal Latin squares (Section 3.2 of the article) from
   Corollary 1.6 for `K_{k+2}`; `theorem_1_4_three` and `theorem_1_4_three_ablp` for `k = 1`.
@@ -232,6 +236,45 @@ theorem theorem_1_4_three {δ : ℝ} (h : FracThresholdLE 3 δ) : MOLSCompletabl
 Lesgourgues and Petrova: partial Latin squares with usage at most `(0.231 + 1/20000 - ε) n` can be
 completed for all large `n`. -/
 theorem theorem_1_4_three_ablp : MOLSCompletable 1 (231 / 1000 + 1 / 20000) := by
+  sorry
+
+
+/-! ### Theorem 1.1 and Corollary 1.6 for `K_r` above `1 - 1/(16 r)` -/
+
+/-- **Theorem 1.1** (Barber–Kühn–Lo–Osthus–Taylor) for `K_r`, `r ≥ 3`, under the extra density
+hypothesis `1 - 1/(16 r) ≤ δ`: for every `ε > 0` there is `η > 0` such that, if `δ̂^η_{K_r} ≤ δ`,
+every large `K_r`-divisible `r`-partite graph with parts of size `n` and minimum partite degree at
+least `(δ + ε) n` has a `K_r`-decomposition. -/
+theorem theorem_1_1 {r : ℕ} (hr : 3 ≤ r) {δ : ℝ} (hδ : 1 - 1 / (16 * (r : ℝ)) ≤ δ) {ε : ℝ}
+    (hε : 0 < ε) :
+    ∃ η : ℝ, 0 < η ∧ (ApproxThresholdLE r η δ →
+      ∃ n₀ : ℕ, ∀ (W : Type) [Fintype W] [DecidableEq W] (G : SimpleGraph W)
+        [DecidableRel G.Adj] (part : W → Fin r) (n : ℕ), n₀ ≤ n →
+        IsDenseDivisible G part n (δ + ε) → ∃ D, IsCliqueDecomp r G D) := by
+  sorry
+
+/-- **Corollary 1.6 for `K_r` from approximate decompositions** (`r ≥ 3`, `1 - 1/(16 r) ≤ δ`): if
+`δ̂^η_{K_r} ≤ δ` for every `η > 0`, then the conclusion of Corollary 1.6 holds with threshold
+`δ`. -/
+theorem corollary_1_6_of_approx {r : ℕ} (hr : 3 ≤ r) {δ : ℝ} (hδ : 1 - 1 / (16 * (r : ℝ)) ≤ δ)
+    (h : ∀ η : ℝ, 0 < η → ApproxThresholdLE r η δ) : Cor16 r δ := by
+  sorry
+
+/-- **Corollary 3.2 for `r = k + 2 ≥ 3` from approximate decompositions**: if
+`1 - 1/(16 r) ≤ δ` and `δ̂^η_{K_r} ≤ δ` for every `η > 0`, then `r - 2` mutually orthogonal
+partial Latin squares with usage below `(1 - δ)/4` can be completed. -/
+theorem corollary_3_2_of_approx {k : ℕ} (hk : 1 ≤ k) {δ : ℝ}
+    (hδ : 1 - 1 / (16 * ((k : ℝ) + 2)) ≤ δ)
+    (h : ∀ η : ℝ, 0 < η → ApproxThresholdLE (k + 2) η δ) :
+    MOLSCompletable k ((1 - δ) / 4) := by
+  sorry
+
+/-- **Theorem 1.4 for `r = k + 2 ≥ 3` from approximate decompositions**: if `δ̂^η_{K_r} ≤
+1 - 1/(10⁶ r³)` for every `η > 0` (the approximate form of Theorem 1.2 (ii)), then `r - 2` mutually
+orthogonal partial Latin squares with usage below `c_r = 9/(10⁷ r³)` can be completed. -/
+theorem theorem_1_4_of_approx {k : ℕ} (hk : 1 ≤ k)
+    (h : ∀ η : ℝ, 0 < η → ApproxThresholdLE (k + 2) η (1 - 1 / (10 ^ 6 * ((k : ℝ) + 2) ^ 3))) :
+    MOLSCompletable k (9 / (10 ^ 7 * ((k : ℝ) + 2) ^ 3)) := by
   sorry
 
 end BKLOT2017General

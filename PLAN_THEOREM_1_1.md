@@ -438,3 +438,31 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   **Next: W9** (Lemma 11.1 for `K_r`: `lemma81Kr` + `exists_balancingK_asymp` + `cor94Kr`,
   port `BKLOT.Lemma111` / `Lemma111Set` / `Lemma111Aux`; the non-neighbour hypothesis of the
   balancing lemma holds with `c_r = 1/(16 r)` since `r (1/(16 r) + ε') ≤ 1/4 - ε`).
+* **W9 done (eighth session, 2026-12-03): Lemmas 11.1, 11.2, Theorem 1.1 and Corollary 1.6 for
+  every `r ≥ 3` under `1 - 1/(16 r) ≤ δ`** (namespace `BKLOTGen`, axioms `checks/AxW9.lean`).
+  1. `Lemma111KrAux.lean`: `dg_kE_cls`, **`dg_cls_univ_of_hasKDecomp`** (decomposable `r`-partite
+     edge sets are balanced), `cls_univ_eq_biUnionK`, `dg_cls_univ_sumK`, `card_cls_univ_sumK`,
+     `dg_P_le_sumK`, `codeg_P_le_sumK`, `edeg_le_sum_dg`, `HasKDecomp.liftK`,
+     **`isCliqueDecomp_of_hasKDecomp`**, `assemble111K` (the class-free graphs `g3`, `g5`, `g6`
+     and their membership lemmas are used from the `r = 3` dependency).
+  2. `Lemma111KrPot.lean`: `pot_estimateK` (`a b e^{qD} < 2^{s+1}`, `ρ ≤ 1/(2^{t+16} r⁴ k)`).
+  3. `Lemma111Kr.lean`: **`lemma111Kr`** (`r = t+1`, `64 r/ε ≤ k`, `ρ ≤ ε/(2^{t+32} r⁴ k)`;
+     `∃ η > 0, ApproxThresholdLE r η δ → ∃ α > 0, ∃ n₀, …`). Differences from `r = 3`: an extra
+     lower bound (c') `ρ/2 |U_j| ≤ d_R(x, U_j)` for `x ∉ U`, and (f) is now the *link density*
+     `|N_R(x,U_j)| ≤ d_{E-G₀}(y, N_R(x,U_j)) + ρ|U_j|/(8r)`, which feeds `hdense` of `cor94Kr`
+     (`s = ⌊ρ(u+1)/(8r) + 3γ₂n⌋`, `s₁ = Q = ⌊ρu/(32 r)⌋`, `q = 2^{t+6} r² ρ`,
+     `D = ⌊2 r ρ n⌋`); `Δ(H) ≤ 4 r³ ρ n`.
+  4. `Lemma111KrOn.lean`: `lemma111Kr_on` (inside a part, via the subtype).
+  5. `Lemma112KrAux.lean`: `Vortex.Cor75Hyp.k_pos/part_unique/child_*`, `R_spec`,
+     `cor75_i_lower`, `size_bounds` (needs `0 < nc`).
+  6. `Lemma112KrStep.lean`: `step112Kr` (`256 r/ε ≤ k`, `ρ ≤ ε/(2^{t+40} r⁴ k²)`); (c') from
+     `cor75_i_lower` + `hchild`, (f) from `cor75_iv_Kr` + `1 - 1/(16 r) ≤ δ`.
+  7. `Lemma112Kr.lean`: **`lemma112Kr`**. `FinalAbsKr.lean`: `balSetsK`,
+     **`exists_final_absorbersK`** (via `exists_absorbers_Kr_rho`).
+  8. `Thm11Kr.lean`: `Vortex.Cor75Hyp.nonnbr_cross`, **`theorem11Kr`**, **`cor16_of_approxKr`**:
+     `3 ≤ r → 1 - 1/(16 r) ≤ δ → (∀ η > 0, ApproxThresholdLE r η δ) → Cor16 r δ`.
+  9. `MainKr.lean`: `theorem_1_1'`, `corollary_3_2_of_approx'`, `theorem_1_4_of_approx'`.
+  Challenge/Solution: new statements `theorem_1_1`, `corollary_1_6_of_approx`,
+  `corollary_3_2_of_approx`, `theorem_1_4_of_approx` (old statements unchanged, pp.all diff OK).
+  **Remaining:** W10 (Haxell–Rödl for `K_r`: fractional ⇒ approximate) to make Theorem 1.2 (ii) /
+  Theorem 1.4 unconditional with Montgomery (`FracThresholdLE r (1 - 1/(10⁶ r³))`).

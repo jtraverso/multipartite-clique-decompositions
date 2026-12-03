@@ -43,8 +43,18 @@ fractional, an `η`-approximate, respectively an exact `K_r`-decomposition.
 * `theorem_1_4_three`, `theorem_1_4_three_ablp`: completion of partial Latin squares (`k = 1`)
   above the fractional threshold, and unconditionally with usage below `0.231 + 1/20000`.
 
-For `r ≥ 4` the Latin-square results are conditional on `Cor16 r δ`, i.e. on Theorem 1.1 of the
-article for `K_r`, which is **not** formalized here (see `formalization.yaml`).
+* `theorem_1_1` (Theorem 1.1 for every `r ≥ 3` under the extra hypothesis
+  `1 - 1/(16 r) ≤ δ`): for every `ε > 0` there is `η > 0` such that `ApproxThresholdLE r η δ`
+  implies that every large `K_r`-divisible `r`-partite graph with parts of size `n` and minimum
+  partite degree at least `(δ + ε) n` has a `K_r`-decomposition; `corollary_1_6_of_approx`
+  (`(∀ η > 0, ApproxThresholdLE r η δ) → Cor16 r δ`), and the Latin-square consequences
+  `corollary_3_2_of_approx`, `theorem_1_4_of_approx` (the threshold `1 - 1/(10⁶ r³)` of
+  Theorem 1.2 (ii) satisfies `1 - 1/(16 r) ≤ δ`).
+
+The extra hypothesis replaces the multipartite Hajnal–Szemerédi theorem (Theorem 6.2) by iterated
+Hall arguments. Theorem 1.2 (ii) and the unconditional Theorem 1.4 for `r ≥ 4` still need the
+`K_r` version of Haxell–Rödl (fractional ⇒ approximate decompositions), which is **not**
+formalized here (see `PLAN_THEOREM_1_1.md`).
 
 No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`.
 

@@ -20,6 +20,10 @@ set_option pp.all true
 #check @BKLOT2017General.theorem_1_4_of_cor16
 #check @BKLOT2017General.theorem_1_4_three
 #check @BKLOT2017General.theorem_1_4_three_ablp
+#check @BKLOT2017General.theorem_1_1
+#check @BKLOT2017General.corollary_1_6_of_approx
+#check @BKLOT2017General.corollary_3_2_of_approx
+#check @BKLOT2017General.theorem_1_4_of_approx
 #print BKLOT2017General.edgesIn
 #print BKLOT2017General.IsFracCliqueDecomp
 #print BKLOT2017General.IsCliqueDecomp
@@ -48,3 +52,7 @@ set_option pp.all true
 #print axioms BKLOT2017General.theorem_1_4_of_cor16
 #print axioms BKLOT2017General.theorem_1_4_three
 #print axioms BKLOT2017General.theorem_1_4_three_ablp
+#print axioms BKLOT2017General.theorem_1_1
+#print axioms BKLOT2017General.corollary_1_6_of_approx
+#print axioms BKLOT2017General.corollary_3_2_of_approx
+#print axioms BKLOT2017General.theorem_1_4_of_approx
