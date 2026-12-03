@@ -381,3 +381,40 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   Remaining for Theorem 1.1 under `1 - 1/(16 r) ≤ δ`: W8 (items 1–4 above), W9 (Lemmas 11.1,
   11.2, Thm 1.1 / Cor 1.6; uses `lemma81Kr`, `exists_cor75` + `cor75_iv_Kr`, `cor94Kr`,
   `exists_absorbers_Kr`, Lemma 10.1), then W10 (Haxell–Rödl for `K_r`).
+* **W8 done (seventh session, 2026-12-03): Props 10.4–10.11 and Lemma 10.1 for `K_r`, explicit
+  room conditions** (namespace `BKLOTGen.Bal`, `r = s + 2`, `1 ≤ s`; axioms `checks/AxW8b.lean`).
+  Design change: the gadget `θ(e)` is **always two-sided** (copies `(σ, j)`, `σ : Bool`, of all
+  classes on both sides, `K_{r,r}` minus a perfect matching minus `e`, plus the two edges at the
+  endpoints), also when `i₁ = i₂`. Every copy vertex then has exactly one neighbour of each other
+  class, all on the other side, which makes all template facts structural (no `decide`).
+  1. `ThetaKr.lean`: template `adjT j₁ j₂` on `LV s = Bool ⊕ (Bool × Fin r)`, `nb` (the unique
+     neighbour of a class), `card_nbr_inr` / `card_nbr_inl`; numbering `kv`, `off`, `base`
+     (`mul_add_inj`), `loc`, `blk`, `Th`, `edge_block`, `edge_kv`, `natDegen_Th : NatDegen (s+1)`,
+     `card_supp_Th`, labels `blab`, `glab`, `cross_Th`.
+  2. `ThetaKrCount.lean`: `mult`, `Ord`, `ncnt_base`, `ncnt_kv`, `pairs_Th`, `blockCount`,
+     `Epart`, `pairs_count`, `bl`, `IsEmb`, **`eAB_J`** (10.4(ii), only `α.2 ≠ β.2` needed),
+     **`dg_J_cls`**, **`dg_J_cell`** (10.4(i)).
+  3. `AbsorbersKrRho.lean`: **`exists_absorbers_Kr_rho`** (Lemma 6.6 with root count `ρ`; the
+     old `exists_absorbers_Kr` bounds the degree by `m B`, useless for `Θ(n²)` absorbers),
+     `card_common_augR_cell`, `card_vset_filter_eq_dgK`.
+  4. `EdgeBalKr.lean`: `exists_theta_copies` (Lemma 5.2), **`edge_balance_count`** (10.5/10.6
+     counting), `hasKDecomp_unit`, `hasKDecomp_sdiff_units`.
+  5. `EdgeExistsKr.lean`: `IrrK`, `optL`, `nOptK`, `B₁K`, `AbK`, `Δ₁K`, `ΔeK`, `card_nonadj_sep`,
+     `card_copies_le`, `card_opts_le`, **`exists_edge_balancingK`** (Prop. 10.7).
+  6. `UnitsKr.lean`: **`exists_unitsK`** (copies + absorbers for each option).
+  7. `DegGadgetKr.lean`: `dE j₁ j₂` (`D^{j₂}_{x→y}` on `K_r(3)`), `dMGK`, `oneMGK`,
+     **`dMGK_divisible`** (case analysis valid for all `r`), `dMGK_val_x/y/other`, `tauK`, `gD`,
+     `S₁`, `S₂`, `DSpecK`, `BDK`, **`exists_D_copiesK`**.
+  8. `DegFactsKr.lean`: **`dg_D₂K`** (10.8(iii)), **`dg_D₁_localK`** (10.8(ii)), `dg_D_zeroK`.
+  9. `DegSpecsKr.lean`: reference class `j0 j₁`, gadget tuples `specsK` (`j₂ ∉ {j₁, j0 j₁}`),
+     `rookDegK`, root counts, enumeration `tAt`/`tIdx`, `surK`/`dfcK`,
+     **`exists_routingsK`** (Lemma 10.9 via `BKLOT.exists_routing`).
+  10. `DegExistsKr.lean`: **`exists_degree_balancingK`** (Props. 10.10/10.11; every class is
+      balanced against `j0 (part v)`), `Δ₃K`, `ADK`, `ΔdK`.
+  11. `Lemma101Kr.lean`: **`exists_balancingK`** (Lemma 10.1 with room conditions
+      `hroom₁…hroom₄`, `hroomr`, `hℓ`).
+  **Remaining W8b (asymptotics):** `exists_balancing_asymp` for `K_r` (port of `BKLOT.Balance101`
+  + `BKLOT.BalArith`, 1 000 lines in `r = 3`): `T ≥` all constants and `s + 2`; the `r = 3`
+  arithmetic is the case `s = 1` (`2 ↦ s + 1`, `4 ↦ 2 (s + 1)`, `3 ↦ s + 2`, `9 ↦ (s+2)²`); the
+  non-neighbour hypothesis becomes `σ ≤ (1/(2(s+1)) - ε)(n/k + 1)` (holds in W9 since
+  `c_r = 1/(16 r)`), `k ≥ 8/ε`. Then W9 as planned.
