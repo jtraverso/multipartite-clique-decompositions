@@ -111,27 +111,32 @@ re-indexing), W6 3 k, W7 1 k, W8 5–6 k, W9 3 k, W10 3–5 k lines.
   `IsKTransformer.absorber65` (Lemma 6.5 core: `T' ∪ T'' ∪ M ∪ K` is an absorber for `H`).
   `KrHost.lean`: `augR`, `card_common_augR` (room for degeneracy `d`), `image_subset_edgeFinset`,
   `HasKDecomp.image_of_injOn`.
-* **W4b started** (`ExpansionKr.lean`): `KEInput` (slots `cd s j = β + ((t+1) s + j)`), copies `κ`,
-  expansion vertices `u e j`, attached vertices `a e j`, `expE`, `Gin`, `attS`, `Att`, `Gatt`,
-  the decoding identification `φ₁` with `φ₁_κ`, `φ₁_u`, classes `cls0`, code injectivity.
-* **Next (W4b–W4e), following the `r = 3` files** `ExpansionImage/Div/I1/I2/M`, `Lemma64`,
-  `Absorber*`, `Lemma66`, `Relabel`:
-  1. **Done** (`ExpansionKrImage.lean`, Fact 6.3): `KEInput.EValid` (`G` below `β`, `r`-partite);
-     `image_expE` (`(expE e).image (map φ₁) = insert e (kE (attS e))`), `injOn_expE` (by counting,
-     `Sym2.card_image_offDiag`), `Gin_image` (`Gin.image (map φ₁) = Gatt`), `Gin_φinj`.
-  2. `Gin` is `K_r`-divisible (copies keep `d_G(x, V_j)`, each `u e j` has one neighbour in each
-     other class) ⇒ `I₁ = ⟨Gin, φ₁, cls0, bnd⟩ : KInput t` is valid. Remaining fields of
-     `KInput.Valid` for `I₁`: `lt_b` (`cd_lt_bnd`), `φlt_b`, `cross`, `φc` (`cls0_κ/u/a`), `HH'`
-     (`κ_ne_a`, `u_ne_a`), `φinj` (= `Gin_φinj`), `div` (the counting just described; reusable
-     for `I₂`, which has the same `H = Gin`). Divisibility of `G` should be assumed in the same
-     form as `KInput.Valid.div`.
-  3. `M_h` (hubs + expansion blocks indexed by type `{j₁, j₂}` and `k < h`), enumeration `idx`
-     of the edges of each type (equal counts by divisibility), `φ₂`, `I₂ = ⟨Gin, φ₂, I₁.cls,
-     I₁.top⟩` valid (chain the class functions: `I₂.c := I₁.cls`, `b₂ := I₁.top`).
-  4. Frame = `compose64` with `T₁ = I₁.toKT.T`, `T₂ = I₂.toKT.T`, `Att`; disjointness by ranges
-     (`Touches`, `T_lt_top`); back-degeneracy `max(2t, r-1)` by ownership of ranges.
-  5. Absorber = `absorber65` with the `H`-frame and the `hK_r`-frame sharing `M_h`;
-     relabel host edge sets onto `ℕ`, embed all absorbers by `BKLOT.exists_many_embeddings` in
-     `augR G part` (room from `card_common_augR` with `d = 2t`), transfer decompositions by
-     `HasKDecomp.image_of_injOn` ⇒ Lemma 6.6 for `K_r` at density `1 - c_r`, `c_r ≈ 1/(4r)`.
-  Then W5–W10 as in §2.
+* **W4b–W4e done (2026-12-02, second session)** — Section 6 for `K_r` complete:
+  1. `ExpansionKr.lean`, `ExpansionKrImage.lean` (Fact 6.3): `KEInput` (slots `cd s j`), `κ`, `u`,
+     `a`, `expE`, `Gin`, `attS`, `Att`, `Gatt`, `φ₁`; `Gin_image`, `Gin_φinj`.
+  2. `ExpansionKrValid.lean`: generic block `xblk x y U a b` (`mem_xblk`, `image_xblk`,
+     `xblk_swap`), `expE e = xblk (κ x) (κ y) (u e) (c x) (c y)`; `KEInput.KValid` (= `EValid` +
+     divisibility in the form of `KInput.Valid.div`); neighbour counts `nbrs_u` (one neighbour
+     `nbU e j₀ j` per class), `card_nbrs_κ` (copies keep class degrees), `card_edges_cls`
+     (edge counts = neighbour counts); **`I₁_valid : J.I₁.Valid`**, `I₁_H' : I₁.toKT.H' = Gatt`.
+  3. `ExpansionKrM.lean`: `typs t` (pairs `i < i'`), `KMData` (`mv`, `wv p k j`, `h`), `Mblock`,
+     `Mh`, `typ`, `φ₂` (decoding), `KMValid` (hubs/expansion vertices below `β`, classes,
+     injectivity, `idx` bijective per type); `image_expE_φ₂`, `Gin_φ₂inj`, **`I₂_valid`**,
+     `I₂_H' : I₂.toKT.H' = Mh` (`I₂ = ⟨Gin, φ₂, I₁.cls, I₁.top⟩`).
+  4. `FrameKr.lean`: **`lemma64 : Disjoint G Mh → IsKTransformer (t+1) (TG M idx) G Mh`**
+     (`TG = T₁ ∪ T₂ ∪ Gin ∪ Att`), plus `cross_TG` (classes `I₂.cls`), `touches_TG` (`β`),
+     `below_TG` (`I₂.top`), `natDegen_TG : NatDegen (2t)` (ownership of ranges; `Gin`, `Att`
+     have back-degeneracy `t`).
+  5. `AbsorberKrCount.lean`: equal numbers of edges of each type (`card_typ_eq`, double
+     counting + divisibility), `exists_idx`.
+  6. `AbsorberKr.lean`: `cc` (classes extended mod `r`), `MA` (= `M_h`, `h = hA`), `JH`, `topA`,
+     `KA` (= `h K_r`), `JK`, `idxK`, `absorber idx = JH.TG ∪ JK.TG ∪ Mh ∪ KA`; `JH_valid`,
+     `JK_valid`, `exists_JH_idx`, `JK_mvalid`; **`lemma65 : IsKAbsorber (t+1) (absorber idx) G`**,
+     `exists_absorber`.
+  7. `AbsorberKrEmb.lean`: `KInput.T_vertex`, `clsA`, `cross_absorber`, `absorber_loopless`,
+     `touches_absorber` (`β`), `natDegen_absorber : NatDegen (2t)`.
+  8. `AbsorberKrSize.lean`: `bndF`, `topF`, `absBoundK` (monotone), `card_supp_absorber`.
+  9. `Lemma66Kr.lean`: `relabelK` (via `BKLOT.enc/dec/vset`), `relabelK_valid`,
+     `embedded_absorberK`, **`exists_absorbers_Kr`** (Lemma 6.6 for `K_r`: room condition
+     `2t(θ+B+mB) + 2mB²/θ + B < n - 2ts - 2t - k`, `B = absBoundK t k k² k²`).
+  Next: W5 (Prop. 7.1, Lemma 7.2, 7.4, Cor. 7.5 for `Fin r`), then W6–W10 as in §2.
